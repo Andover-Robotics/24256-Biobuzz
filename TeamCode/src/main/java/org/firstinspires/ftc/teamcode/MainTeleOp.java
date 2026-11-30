@@ -22,30 +22,30 @@ public class MainTeleOp extends OpMode {
     public void loop() {
         robot.follower.update();
         robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        if (gamepad2.right_bumper) {
+        if (gamepad1.right_bumper) {
             robot.intake.intake(intakePowerIn);
-        } else if (gamepad2.left_bumper) {
+        } else if (gamepad1.left_bumper) {
             robot.intake.intake(intakePowerReverse);
         } else {
             robot.intake.stop();
         }
 
 
-        if (gamepad1.b) {
+        if (gamepad2.b) {
             robot.outtake.stop();
-        } else if (gamepad1.x || robot.outtake.isRunning) {
+        } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
             robot.outtake.start(shooterSpeed);
         }
 
 
-        if (gamepad1.dpad_up) robot.turret.lock(robot.cellCoordinates[0]);
-        if (gamepad1.dpad_down) robot.turret.lock(robot.cellCoordinates[1]);
-        if (gamepad1.dpad_right) robot.turret.lock(robot.cellCoordinates[2]);
-        if (gamepad1.dpad_left) robot.turret.lock(robot.cellCoordinates[3]);
+        if (gamepad2.dpad_up) robot.turret.lock(robot.cellCoordinates[0]);
+        if (gamepad2.dpad_down) robot.turret.lock(robot.cellCoordinates[1]);
+        if (gamepad2.dpad_right) robot.turret.lock(robot.cellCoordinates[2]);
+        if (gamepad2.dpad_left) robot.turret.lock(robot.cellCoordinates[3]);
 
-        if (gamepad1.left_bumper) {
+        if (gamepad2.left_bumper) {
             robot.turret.rotateTo(robot.turret.angle - turretStep);
-        } else if (gamepad1.right_bumper) {
+        } else if (gamepad2.a) {
             robot.turret.rotateTo(robot.turret.angle + turretStep);
         }
     }
