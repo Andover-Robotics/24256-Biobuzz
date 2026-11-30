@@ -1,5 +1,5 @@
 package org.firstinspires.ftc.teamcode.teleop;
-// i love allah - vasudev
+// keep this here as a reminder of the bad code SOME coders write
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
