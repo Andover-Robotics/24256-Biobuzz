@@ -1,12 +1,10 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-public class Turret {
+public class Turrent {
     public final OpMode opMode;
 
     private final Follower follower;
@@ -18,7 +16,7 @@ public class Turret {
     public final Servo rotationServo;
     public double angle;
 
-    public Turret(OpMode opMode, Follower follower){
+    public Turrent(OpMode opMode, Follower follower){
         this.opMode = opMode;
         this.follower = follower;
         this.rotationServo = opMode.hardwareMap.get(Servo.class, "rotationServo");
