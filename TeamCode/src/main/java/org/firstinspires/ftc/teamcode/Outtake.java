@@ -10,34 +10,42 @@ public class Outtake {
     public final OpMode opMode;
     public final DcMotorEx ballMotor;
     public final DcMotorEx ballMotorSupport;
+    public final PID ballMotorController;
+    public final PID supportMotorController;
     public boolean isRunning;
+    public double toggleTarget;
 
-    public Outtake(OpMode opMode, Follower follower){
+    public Outtake(OpMode opMode, double toggleTarget){
         this.opMode = opMode;
         this.ballMotor = opMode.hardwareMap.get(DcMotorEx.class, "ballMotor");
         this.ballMotorSupport = opMode.hardwareMap.get(DcMotorEx.class, "ballMotorSupport");
-        ballMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        ballMotorSupport.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        this.toggleTarget = toggleTarget;
         isRunning = false;
     }
 
     public void start(double target){
         isRunning = true;
-        ballMotor.setVelocity(target);
-        ballMotorSupport.setVelocity(target);
+        double current = ballMotor.getVelocity();
+        double power = ballMotorController.pid(target, current);
+        ballMotor.setPower(power);
+        current = ballMotorSupport.getVelocity();
+        power = supportMotorController.pid(target, current);
+        ballMotorSupport.setPower(power);
     }
 
     public void stop(){
         isRunning = false;
         ballMotor.setPower(0);
         ballMotorSupport.setPower(0);
+        ballMotorController.reset();
+        supportMotorController.reset();
     }
 
-    public void toggle(double target){
+    public void toggle(){
         if (isRunning){
             stop();
         } else{
-            start(target);
+            start(double toggleTarget);
         }
     }
 }
