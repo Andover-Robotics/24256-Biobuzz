@@ -11,6 +11,7 @@ public class MainTeleOp extends OpMode {
     private final double intakePowerReverse = -1.0;
     private final double turretSpeed = 2800;
     private final double shooterSpeed = 2800;
+    private final double turretStep = 1;
 
     @Override
     public void init() {
@@ -19,11 +20,11 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void loop() {
+        robot.follower.update();
         robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-
         if (gamepad2.right_bumper) {
             robot.intake.intake(intakePowerIn);
-        } else if (gamepad2.left_bumper || gamepad1.left_bumper) {
+        } else if (gamepad2.left_bumper) {
             robot.intake.intake(intakePowerReverse);
         } else {
             robot.intake.stop();
@@ -35,26 +36,16 @@ public class MainTeleOp extends OpMode {
             robot.outtake.start(shooterSpeed);
         }
 
-        if(gamepad1.dpad_up) {
-            robot.outtake.lock(robot.outtake.cellCoordinates[0]);
-        }
-        if(gamepad1.dpad_down) {
-            robot.outtake.lock(robot.outtake.cellCoordinates[1]);
-        }
-        if(gamepad1.dpad_right) {
-            robot.outtake.lock(robot.outtake.cellCoordinates[2]);
-        }
-        if(gamepad1.dpad_left) {
-            robot.outtake.lock(robot.outtake.cellCoordinates[3]);
-        }
+
+        if (gamepad1.dpad_up) robot.turret.lock(robot.cellCoordinates[0]);
+        if (gamepad1.dpad_down) robot.turret.lock(robot.cellCoordinates[1]);
+        if (gamepad1.dpad_right) robot.turret.lock(robot.cellCoordinates[2]);
+        if (gamepad1.dpad_left) robot.turret.lock(robot.cellCoordinates[3]);
 
         if (gamepad1.left_bumper) {
-            robot.outtake.rotate(-turretSpeed);
+            robot.turret.rotateTo(robot.turret.angle - turretStep);
         } else if (gamepad1.right_bumper) {
-            robot.outtake.rotate(turretSpeed);
-        } else if (robot.outtake.isRotating) {
-            robot.outtake.stopRotation();
+            robot.turret.rotateTo(robot.turret.angle + turretStep);
         }
-
     }
 }
