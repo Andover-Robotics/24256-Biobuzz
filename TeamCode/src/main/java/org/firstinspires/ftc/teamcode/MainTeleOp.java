@@ -30,6 +30,7 @@ public class MainTeleOp extends OpMode {
             robot.intake.stop();
         }
 
+
         if (gamepad1.b) {
             robot.outtake.stop();
         } else if (gamepad1.x || robot.outtake.isRunning) {
