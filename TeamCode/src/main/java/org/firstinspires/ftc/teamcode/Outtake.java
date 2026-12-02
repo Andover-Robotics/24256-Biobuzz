@@ -12,7 +12,8 @@ public class Outtake {
     public boolean isRunning;
     public double toggleTarget;
     public final Servo gate;
-    public boolean isOpenGate;
+    public final double CLOSED = 0;
+    public final double OPEN = -90;
 
     public Outtake(OpMode opMode, double toggleTarget){
         this.opMode = opMode;
@@ -21,12 +22,11 @@ public class Outtake {
         this.toggleTarget = toggleTarget;
         this.gate = opMode.hardwareMap.get(Servo.class, "gate");
         isRunning = false;
-        isOpenGate = false;
     }
 
     public void start(double target){
         isRunning = true;
-        gate.setPosition(-90);
+        gate.setPosition(OPEN);
         double current = ballMotor.getVelocity();
         double power = ballMotorController.pid(target, current);
         ballMotor.setPower(power);
@@ -37,7 +37,7 @@ public class Outtake {
 
     public void stop(){
         isRunning = false;
-        gate.setPosition(0);
+        gate.setPosition(CLOSED);
         ballMotor.setPower(0);
         ballMotorSupport.setPower(0);
         ballMotorController.reset();
