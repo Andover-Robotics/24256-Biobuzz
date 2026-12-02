@@ -3,9 +3,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
 public class Outtake {
     public final OpMode opMode;
     public final DcMotorEx ballMotor;
@@ -14,17 +11,22 @@ public class Outtake {
     public final PID supportMotorController;
     public boolean isRunning;
     public double toggleTarget;
+    public final Servo gate;
+    public boolean isOpenGate;
 
     public Outtake(OpMode opMode, double toggleTarget){
         this.opMode = opMode;
         this.ballMotor = opMode.hardwareMap.get(DcMotorEx.class, "ballMotor");
         this.ballMotorSupport = opMode.hardwareMap.get(DcMotorEx.class, "ballMotorSupport");
         this.toggleTarget = toggleTarget;
+        this.gate = opMode.hardwareMap.get(Servo.class, "gate");
         isRunning = false;
+        isOpenGate = false;
     }
 
     public void start(double target){
         isRunning = true;
+        gate.setPosition(-90);
         double current = ballMotor.getVelocity();
         double power = ballMotorController.pid(target, current);
         ballMotor.setPower(power);
@@ -35,6 +37,7 @@ public class Outtake {
 
     public void stop(){
         isRunning = false;
+        gate.setPosition(0);
         ballMotor.setPower(0);
         ballMotorSupport.setPower(0);
         ballMotorController.reset();
@@ -45,7 +48,8 @@ public class Outtake {
         if (isRunning){
             stop();
         } else{
-            start(double toggleTarget);
+            start(toggleTarget);
         }
     }
+
 }
