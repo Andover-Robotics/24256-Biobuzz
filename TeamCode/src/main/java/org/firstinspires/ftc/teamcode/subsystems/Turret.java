@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-public class Turrent {
+public class Turret {
     public final OpMode opMode;
 
     private final Follower follower;

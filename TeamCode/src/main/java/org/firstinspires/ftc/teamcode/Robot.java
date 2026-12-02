@@ -16,7 +16,7 @@ public class Robot {
     public final Drivetrain drivetrain;
     public final Intake intake;
     public final Outtake outtake;
-    public final Turrent turret;
+    public final Turret turret;
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
             p.of(85, 59, 0),
@@ -32,6 +32,6 @@ public class Robot {
         drivetrain = new Drivetrain(opMode);
         intake = new Intake(opMode);
         outtake = new Outtake(opMode, follower);
-        turret = new Turrent(opMode, follower);
+        turret = new Turret(opMode, follower);
     }
 }
