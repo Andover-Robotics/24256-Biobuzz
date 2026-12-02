@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -7,7 +8,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.Robot;
 
 // when we make the main auto thing have this inside the main loop for that and run 'check' continously
-// the check() is finished, I'll work on fix() a bit more later
+// the check() is finished, the fix() works for the intake and outtake (maybe) but idk, will need more consideration for drivetrain fixes
 public class ErrorDetector {
   public enum Faults{
     NONE, MOTOR_JAM, INTAKE_JAM, OUTTAKE_JAM
@@ -81,11 +82,23 @@ public class ErrorDetector {
       fault = Faults.NONE;
     }
     if (fault == Faults.INTAKE_JAM){
+      double speed = bot.intake.ballMotorOne.getPower();
+      speed *= 2800;
       bot.intake.stop();
+      Thread.sleep(500);
+      bot.intake.intake(-2800);
+      Thread.sleep(2000);
+      bot.intake.intake(speed);
       fault = Faults.NONE;
     }
     if (fault == Faults.OUTTAKE_JAM){
+      double speed = bot.intake.ballMotorOne.getPower();
+      speed *= 2800;
       bot.outtake.stop();
+      Thread.sleep(500);
+      bot.outtake.start(-2800);
+      Thread.sleep(2000);
+      bot.outtake.start(speed);
       fault = Faults.NONE;
     }
   }
