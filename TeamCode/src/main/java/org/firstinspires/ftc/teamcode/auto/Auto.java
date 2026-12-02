@@ -1,150 +1,66 @@
-package org.firstinspires.ftc.teamcode.auto;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import static com.pedropathing.ivy.commands.Commands.conditional;
-import static com.pedropathing.ivy.commands.Commands.infinite;
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import android.graphics.ColorMatrix;
-
-import com.pedropathing.algorithm.ForesightConfig;
-import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.ivy.groups.Groups;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.interpolator.Interpolator;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.subsystems;
-
-@Autonomous(name = "Auto", group = "Auto")
+@Autonomous
 public class Auto extends OpMode {
-    public PoseFactory poseFactory = PoseFactory.degrees();
+    private Follower follower;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    public enum ShootingSide {
-        START,
-        OPPOSITE
+    // Poses
+    private final Pose startPose = poseFactory.of(24, 24, 0);
+    private final Pose scorePose = poseFactory.of(48, 48, 90);
+    private final Pose parkPose = poseFactory.of(72, 48, 90);
+
+    // Path methods
+    private Path startToScore() {
+        return line(startPose, scorePose).linear(startPose, scorePose);
     }
 
-    public ShootingSide previousShootingSide = ShootingSide.START;
-    public ShootingSide shootingSide = ShootingSide.START;
-    private boolean tipSeen;
+    private Path park(){
+        return line(scorePose, parkPose).linear(scorePose, parkPose);
+    }
+
+    private Command autoRoutine() {
+        return sequential(
+                follow(follower, startToScore()),
+                // Add mechanism commands here.
+                follow(follower, park())
+        );
+    }
 
     @Override
     public void init() {
-        rorobot.intake.stop();
-        
-    }
+        Scheduler.reset();
 
-    public Pose getStartingPose() {
-        return poseFactory.of();
-    }
-
-    public Command getPathFromStartToStartSide() {
-        return follow(
-                robot.follower,
-                Paths.line(
-                        getStartingPose(),
-                        poseFactory.of()
-                ).heading(
-                        Interpolator.constant(Math.toRadians())
-                )
-        );
-    }
-
-    public Command getGardenPath() {
-        return follow(
-                robot.follower,
-                Paths.through(
-                        poseFactory.of(),
-                        poseFactory.of(),
-                        poseFactory.of()
-                ).heading(
-                        Interpolator.piecewise()
-                                .until(, Interpolator.constant(Math.toRadians()))
-                                .until(, Interpolator.constant(Math.toRadians()))
-                                .until(, Interpolator.constant(Math.toRadians()))
-                ).with(Constants.foresightConfig.maxPathSpeed.at())
-        );
-    }
-
-    public Command getPathFromGardenToOppositeSide() {
-        return follow(
-                robot.follower,
-                Paths.through(
-                        poseFactory.of(),
-                        poseFactory.of(),
-                        poseFactory.of()
-                ).heading(
-                        Interpolator.constant(Math.toRadians())
-                )
-        );
-    }
-
-    public Command getPathFromOppositeSideToFlower() {
-        return follow(
-                robot.follower,
-                Paths.line(
-                        poseFactory.of(),
-                        poseFactory.of()
-                ).heading(
-                        Interpolator.constant(Math.toRadians())
-                )
-        );
-    }
-
-
-    public Command getPathFromFlowerToOppositeSide() {
-        return follow(
-                robot.follower,
-                Paths.line(
-                        poseFactory.of(),
-                        poseFactory.of()
-                ).heading(
-                        Interpolator.constant(Math.toRadians())
-                )
-        );
-    }
-
-    public Command autoCommand() {
-        return sequential(
-                instant(robot.shooter::enable),
-                getPathFromStartToStartSide(),
-                robot.shooter.shootPollen(4),
-                instant(robot.intake::intake),
-                Groups.race(getGardenPath(), waitMs(2500)),
-                waitMs(500),
-                getPathFromGardenToOppositeSide(),
-                robot.shooter.shootPollen(4),
-                instant(robot.intake::downWxyz),
-                instant(robot.intake::intake),
-                getPathFromOppositeSideToFlower(),
-                getPathFromFlowerToOppositeSide(),
-                instant(robot.intake::upWxyz),
-                robot.shooter.shootPollen(4)
-        );
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+        follower.update();
     }
 
     @Override
     public void start() {
-        robot.follower.setPose(getStartingPose());
-        Scheduler.schedule(autoCommand());
+        schedule(autoRoutine());
     }
 
     @Override
     public void loop() {
-        
-    }
+        follower.update();
+        Scheduler.execute();
+        // add your other methods needed in the loop here
 
-    @Override
-    public void stop() {
+        telemetryData.addData("X", follower.pose().x());
+        telemetryData.addData("Y", follower.pose().y());
+        telemetryData.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.update();
     }
 }
