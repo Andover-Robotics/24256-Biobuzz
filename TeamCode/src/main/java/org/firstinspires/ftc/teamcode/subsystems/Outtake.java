@@ -7,8 +7,8 @@ public class Outtake {
     public final OpMode opMode;
     public final DcMotorEx ballMotor;
     public final DcMotorEx ballMotorSupport;
-    public final PID ballMotorController;
-    public final PID supportMotorController;
+    public final PID ballMotorController = new PID();
+    public final PID supportMotorController = new PID();
     public boolean isRunning;
     public double toggleTarget;
     public final Servo gate;
