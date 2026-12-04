@@ -34,4 +34,8 @@ public class Robot {
         outtake = new Outtake(opMode, 2800);
         turret = new Turret(opMode, follower);
     }
+
+    //TODO: Create a periodic method updating everything
+    //TODO: Create a timed shooting command that can be reused
+    //TODO: (cont) more robust than doing it based on outtake start/stop
 }

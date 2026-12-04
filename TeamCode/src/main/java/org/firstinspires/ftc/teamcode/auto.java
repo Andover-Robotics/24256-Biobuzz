@@ -70,6 +70,7 @@ public class auto extends OpMode {
     }
 
     private Command autoRoutine() {
+        //TODO: use instants calling update methods to set target rpm, aim turret, etc
         return sequential(
                 follow(follower, path1()),
                 infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
@@ -104,6 +105,7 @@ public class auto extends OpMode {
 
     @Override
     public void start() {
+        //TODO scheduling an infinite periodic in tandem
         schedule(autoRoutine());
     }
 

@@ -52,4 +52,7 @@ public class Outtake {
         }
     }
 
+    //TODO: create a function meant to periodically update the shooter speed, PID things
+    //TODO: also have a function to dynamically change target speed (have a field for that)
+
 }
