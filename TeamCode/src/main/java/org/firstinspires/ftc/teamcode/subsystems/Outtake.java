@@ -13,7 +13,7 @@ public class Outtake {
     public double toggleTarget;
     public final Servo gate;
     public final double CLOSED = 0;
-    public final double OPEN = -90;
+    public final double OPEN = 0.5;
 
     public Outtake(OpMode opMode, double toggleTarget){
         this.opMode = opMode;

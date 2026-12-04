@@ -9,14 +9,14 @@ public class Turret {
 
     private final Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
-    public final double maxAngle = 180;
-    public final double minAngle = -180;
-    public final double servoRange = 360;
+    public final double maxAngle = 150;
+    public final double minAngle = -150;
+    public final double servoRange = 300;
     public final double centerPosition = 0.5;
     public final Servo rotationServo;
     public double angle;
 
-    public Turrent(OpMode opMode, Follower follower){
+    public Turret(OpMode opMode, Follower follower){
         this.opMode = opMode;
         this.follower = follower;
         this.rotationServo = opMode.hardwareMap.get(Servo.class, "rotationServo");
