@@ -72,7 +72,7 @@ public class auto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
+                //infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
                 instant(() -> robot.outtake.stop()),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 follow(follower, path2()),

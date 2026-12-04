@@ -24,6 +24,9 @@ public class Robot {
             p.of(85, 85, 0),
             p.of(59, 85, 0)
     };
+    //v(x) = x (distance from goal) --> rpm
+    //command --> updates shooter speed and turret angle based on current position snd updates follower
+
 
     public Robot(OpMode opMode) {
         this.opMode = opMode;

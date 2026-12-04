@@ -1,6 +1,6 @@
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
+import com.pedropathing.paths.*;
 
 public class Paths {
 
