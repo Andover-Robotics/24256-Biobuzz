@@ -16,7 +16,7 @@ public class Turret {
     public final Servo rotationServo;
     public double angle;
 
-    public Turrent(OpMode opMode, Follower follower){
+    public void Turrent(OpMode opMode, Follower follower){
         this.opMode = opMode;
         this.follower = follower;
         this.rotationServo = opMode.hardwareMap.get(Servo.class, "rotationServo");

@@ -3,7 +3,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class FlowerIntake{
-  public final OpMode opMode
+  public final OpMode opMode;
   public final Servo flowerServo1;
   public final Servo flowerServo2;
   public final double OPEN = flowerServo1.MIN_POSITION;
