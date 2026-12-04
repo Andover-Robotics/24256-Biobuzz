@@ -37,4 +37,8 @@ public class Turret {
         this.angle = Math.max(minAngle, Math.min(maxAngle, this.angle));
         rotationServo.setPosition(centerPosition + this.angle / servoRange);
     }
+
+    //TODO: add a function you can call periodically to make sure the turret is
+    //TODO: (Cont) facing the right angle (you can also do this with lock but it's
+    //TODO: (Cont) a hassle to pass in the pose each time
 }
