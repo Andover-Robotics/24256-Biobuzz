@@ -16,7 +16,7 @@ public class MainTeleOp extends OpMode {
     @Override
     public void init() {
         robot = new Robot(this);
-        robot.follower.setPose(Robot.lastPose);
+        robot.follower.setPose(Robot.latestPose);
     }
 
     @Override

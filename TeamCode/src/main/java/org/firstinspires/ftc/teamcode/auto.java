@@ -11,7 +11,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.api.Paths;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -26,9 +25,10 @@ public class auto extends OpMode {
     private float intakeDelay = 500;
     private final double intakePowerIn = 1.0;
     private final double shooterSpeed = 2800;
-    private final int lockCell = 0;
+    private final double reverseShooterSpeed = -shooterSpeed;
+    private final int shot1Cell = 1;
+    private final int shot2Cell = 3;
 
-    // Poses
     private final Pose start = poseFactory.of(59, 12, 0);
     private final Pose path1 = poseFactory.of(59, 25, 90);
     private final Pose path2Start = poseFactory.of(59, 25, 90);
@@ -43,8 +43,6 @@ public class auto extends OpMode {
     private final Pose path6Start = poseFactory.of(59, 119, 90);
     private final Pose path6 = poseFactory.of(9.5948, 107.4177, 180);
     private final Pose path6Control1 = poseFactory.of(31.0358, 99.9829, 0);
-
-    // Path methods
     public Path path1() {
         return Paths.line(start, path1).tangent();
     }
@@ -70,29 +68,25 @@ public class auto extends OpMode {
     }
 
     private Command autoRoutine() {
-        //TODO: use instants calling update methods to set target rpm, aim turret, etc
         return sequential(
                 follow(follower, path1()),
-                //infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
-                instant(() -> robot.outtake.stop()),
-                instant(() -> robot.intake.intake(intakePowerIn)),
+                robot.shoot(shooterSpeed, outtakeDelay),
                 follow(follower, path2()),
+                instant(() -> robot.intake.intake(intakePowerIn)),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
+                instant(() -> robot.turret.setTarget(robot.cellCoordinates[shot2Cell])),
                 follow(follower, path3()),
-                infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
-                instant(() -> robot.outtake.stop()),
+                robot.shoot(reverseShooterSpeed, outtakeDelay),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 follow(follower, path4()),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
                 follow(follower, path5()),
-                infinite(() -> robot.outtake.start(shooterSpeed)).raceWith(waitMs(outtakeDelay)),
-                instant(() -> robot.outtake.stop()),
+                robot.shoot(reverseShooterSpeed, outtakeDelay),
                 follow(follower, path6())
         );
     }
-
 
     @Override
     public void init() {
@@ -101,21 +95,18 @@ public class auto extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
+        robot.turret.setTarget(robot.cellCoordinates[shot1Cell]);
     }
 
     @Override
     public void start() {
-        //TODO scheduling an infinite periodic in tandem
         schedule(autoRoutine());
     }
 
     @Override
     public void loop() {
-        follower.update();
-        robot.turret.lock(robot.cellCoordinates[lockCell]);
-        Robot.lastPose = follower.pose();
+        robot.update();
         Scheduler.execute();
-        // add your other methods needed in the loop here
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));

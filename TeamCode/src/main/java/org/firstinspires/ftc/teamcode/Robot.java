@@ -3,15 +3,21 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.ivy.Command;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 public class Robot {
     public final OpMode opMode;
     public static Robot instance;
-    public static Pose lastPose = PoseFactory.degrees().of(0, 0, 0);
+    //update the latestPose when we actually know (should it be auto start point)
+    public static Pose latestPose = PoseFactory.degrees().of(0, 0, 0);
     public final Follower follower;
     public final Drivetrain drivetrain;
     public final Intake intake;
@@ -37,8 +43,17 @@ public class Robot {
         outtake = new Outtake(opMode, 2800);
         turret = new Turret(opMode, follower);
     }
-
-    //TODO: Create a periodic method updating everything
-    //TODO: Create a timed shooting command that can be reused
-    //TODO: (cont) more robust than doing it based on outtake start/stop
+    public void update() {
+        follower.update();
+        outtake.update();
+        turret.update();
+        latestPose = follower.pose();
+    }
+    public Command shoot(double speed, double ms) {
+        return sequential(
+                instant(() -> outtake.start(speed)),
+                waitMs(ms),
+                instant(() -> outtake.stop())
+        );
+    }
 }

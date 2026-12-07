@@ -12,9 +12,9 @@ public class Outtake {
     public boolean isRunning;
     public double toggleTarget;
     public final Servo gate;
+    public double targetSpeed;
     public final double CLOSED = 0;
     public final double OPEN = 0.5;
-
     public Outtake(OpMode opMode, double toggleTarget){
         this.opMode = opMode;
         this.ballMotor = opMode.hardwareMap.get(DcMotorEx.class, "ballMotor");
@@ -23,18 +23,12 @@ public class Outtake {
         this.gate = opMode.hardwareMap.get(Servo.class, "gate");
         isRunning = false;
     }
-
     public void start(double target){
+        targetSpeed = target;
         isRunning = true;
         gate.setPosition(OPEN);
-        double current = ballMotor.getVelocity();
-        double power = ballMotorController.pid(target, current);
-        ballMotor.setPower(power);
-        current = ballMotorSupport.getVelocity();
-        power = supportMotorController.pid(target, current);
-        ballMotorSupport.setPower(power);
+        update();
     }
-
     public void stop(){
         isRunning = false;
         gate.setPosition(CLOSED);
@@ -43,7 +37,6 @@ public class Outtake {
         ballMotorController.reset();
         supportMotorController.reset();
     }
-
     public void toggle(){
         if (isRunning){
             stop();
@@ -51,8 +44,20 @@ public class Outtake {
             start(toggleTarget);
         }
     }
-
-    //TODO: create a function meant to periodically update the shooter speed, PID things
-    //TODO: also have a function to dynamically change target speed (have a field for that)
-
+    public void update(){
+        if (!isRunning){
+            return;
+        }
+        else{
+            double currentMain = ballMotor.getVelocity();
+            double mainPower = ballMotorController.pid(targetSpeed, currentMain);
+            double currentSupport = ballMotorSupport.getVelocity();
+            double supportPower = supportMotorController.pid(targetSpeed, currentSupport);
+            ballMotor.setPower(mainPower);
+            ballMotorSupport.setPower(supportPower);
+        }
+    }
+    public void setTargetSpeed(double target){
+        targetSpeed = target;
+    }
 }

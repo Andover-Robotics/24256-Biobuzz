@@ -15,6 +15,7 @@ public class Turret {
     public final double centerPosition = 0.5;
     public final Servo rotationServo;
     public double angle;
+    public Pose targetPose;   // what the turret should face; null = don't aim
 
     public Turret(OpMode opMode, Follower follower){
         this.opMode = opMode;
@@ -37,8 +38,14 @@ public class Turret {
         this.angle = Math.max(minAngle, Math.min(maxAngle, this.angle));
         rotationServo.setPosition(centerPosition + this.angle / servoRange);
     }
+    public void setTarget(Pose target) {
+        this.targetPose = target;
+    }
+    public void update() {
+        if (targetPose != null) {
+            lock(targetPose);
+        }
+    }
 
-    //TODO: add a function you can call periodically to make sure the turret is
-    //TODO: (Cont) facing the right angle (you can also do this with lock but it's
-    //TODO: (Cont) a hassle to pass in the pose each time
+
 }
