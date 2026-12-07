@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 @TeleOp (name = "Shooter Two Tester", group = "testing")
 public class OuttakeTest extends OpMode {
     private Outtake outtake;
-    public double outtakeSpeed = 1800;
+    public double outtakeSpeed = 1850;
 
     @Override
     public void init() {
