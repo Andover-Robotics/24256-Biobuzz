@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Robot;
 
 // when we make the main auto thing have this inside the main loop for that and run 'check' continously
@@ -42,10 +42,10 @@ public class ErrorDetection {
             powerToTPS(bot.outtake.ballMotorSupport.getPower())
     };
     double[] actualMotorSpeed = {
-            bot.drivetrain.frontLeftMotor.getVelocity(),
-            bot.drivetrain.frontRightMotor.getVelocity(),
-            bot.drivetrain.backLeftMotor.getVelocity(),
-            bot.drivetrain.backRightMotor.getVelocity()
+            bot.drivetrain.frontLeftMotor.getPower(),
+            bot.drivetrain.frontRightMotor.getPower(),
+            bot.drivetrain.backLeftMotor.getPower(),
+            bot.drivetrain.backRightMotor.getPower()
     };
     double[] actualIntakeSpeed = {
             bot.intake.ballMotorOne.getVelocity(),
@@ -104,7 +104,6 @@ public class ErrorDetection {
       return;
     }
     if (fault == Faults.MOTOR_JAM) {
-      bot.drivetrain.stop();
       MotorJamTime = 0;
       fault = Faults.NONE;
     }

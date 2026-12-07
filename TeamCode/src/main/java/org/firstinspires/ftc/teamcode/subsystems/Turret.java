@@ -6,7 +6,6 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 public class Turret {
     public final OpMode opMode;
-
     private final Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     public final double maxAngle = 180;
@@ -16,7 +15,7 @@ public class Turret {
     public final Servo rotationServo;
     public double angle;
 
-    public void Turrent(OpMode opMode, Follower follower){
+    public Turret(OpMode opMode, Follower follower){
         this.opMode = opMode;
         this.follower = follower;
         this.rotationServo = opMode.hardwareMap.get(Servo.class, "rotationServo");
@@ -37,4 +36,7 @@ public class Turret {
         this.angle = Math.max(minAngle, Math.min(maxAngle, this.angle));
         rotationServo.setPosition(centerPosition + this.angle / servoRange);
     }
-}
+
+
+    }
+

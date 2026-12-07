@@ -3,11 +3,12 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import com.pedropathing.follower.Follower;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
-import org.firstinspires.ftc.teamcode.subsystems.Turrent;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 public class Robot {
     public final OpMode opMode;
@@ -28,10 +29,11 @@ public class Robot {
     public Robot(OpMode opMode) {
         this.opMode = opMode;
         instance = this;
-        follower = Constants.createFollower(opMode.hardwareMap);
+
+        follower = Constants.create(opMode.hardwareMap);
         drivetrain = new Drivetrain(opMode);
         intake = new Intake(opMode);
-        outtake = new Outtake(opMode, follower);
+        outtake = new Outtake(opMode);
         turret = new Turret(opMode, follower);
     }
 }

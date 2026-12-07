@@ -4,9 +4,9 @@ public class PID {
     private double integral = 0;
     private double previousError = 0;
     private long previousTime = 0;
-    private final double kP = 0.1;
-    private final double kI = 0.001;
-    private final double kD = 0.01;
+    private final double kP = 3;
+    private final double kI = 0.02;
+    private final double kD = 0.04;
     private final int maxTPS = 2800;
 
     public double pid(double target, double current){

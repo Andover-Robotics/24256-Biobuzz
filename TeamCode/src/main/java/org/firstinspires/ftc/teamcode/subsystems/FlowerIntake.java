@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -6,15 +6,15 @@ public class FlowerIntake{
   public final OpMode opMode;
   public final Servo flowerServo1;
   public final Servo flowerServo2;
-  public final double OPEN = flowerServo1.MIN_POSITION;
-  public double CLOSE = flowerServo2.MAX_POSITION;
+  public final double OPEN = -90;
+  public double CLOSE = 90;
   public boolean isOpen;
   
   public FlowerIntake(OpMode opMode){
     this.opMode = opMode;
     this.flowerServo1 = opMode.hardwareMap.get(Servo.class, "flowerServo1");
     this.flowerServo2 = opMode.hardwareMap.get(Servo.class, "flowerServo2");
-    isRunning = false;
+    isOpen = false;
   }
 
   public void open(){

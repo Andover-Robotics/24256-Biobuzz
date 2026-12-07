@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 public class Drivetrain {
-    private final DcMotor frontLeftMotor;
-    private final DcMotor backLeftMotor;
-    private final DcMotor frontRightMotor;
-    private final DcMotor backRightMotor;
+    public final DcMotor frontLeftMotor;
+    public final DcMotor backLeftMotor;
+    public final DcMotor frontRightMotor;
+    public final DcMotor backRightMotor;
     private final OpMode opMode;
     public Drivetrain(OpMode opMode){
 
