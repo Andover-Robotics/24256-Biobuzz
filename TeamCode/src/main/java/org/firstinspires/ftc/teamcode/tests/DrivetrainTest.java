@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 
 @TeleOp (name = "Drivetrain Test", group = "testing")
-public class IntakeTest extends OpMode {
+public class DrivetrainTest extends OpMode {
     private Drivetrain drivetrain;
 
     @Override
