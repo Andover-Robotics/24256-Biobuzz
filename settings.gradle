@@ -1,7 +1,9 @@
 pluginManagement {
     repositories {
+
         google()
         mavenCentral()
+        maven{url='https://maven.brott.dev/'}
         gradlePluginPortal()
     }
 }
