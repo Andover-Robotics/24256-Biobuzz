@@ -40,5 +40,6 @@ public class OuttakeTest extends OpMode {
         telemetry.addData("Current kP", Outtake.kP);
         telemetry.addData("Current kF", Outtake.kF);
         telemetry.update();
+
     }
 }
