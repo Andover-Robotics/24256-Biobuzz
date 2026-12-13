@@ -71,6 +71,13 @@ public class PIDF {
         filteredDerivative = 0;
     }
 
+    public void setPIDF(double P, double I, double D, double F){
+      kP = P;
+      kI = I;
+      kD = D;
+      kF = F;
+    }
+
     public static double clamp(double min, double max, double val){
         return Math.max(min, Math.min(val,max));
     }
