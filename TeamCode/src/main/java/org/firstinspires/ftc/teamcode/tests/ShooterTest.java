@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.Constants;
+import com.pedropathing.follower.Follower;
 
 // Full shooter test for outtake and turret
 @Config
@@ -13,6 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 public class ShooterTest extends OpMode {
     private Outtake outtake;
     private Turret turret;
+    private Follower follower;
 
     public static double TARGET_RPM = 3000;
     public double currentTPS = 0;
@@ -24,8 +27,9 @@ public class ShooterTest extends OpMode {
     }
     @Override
     public void init() {
+        this.follower = Constants.create(opMode.hardwareMap);
         this.outtake = new Outtake(this);
-        this.turret = new Turret(this);
+        this.turret = new Turret(this, follower);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
     }
 
