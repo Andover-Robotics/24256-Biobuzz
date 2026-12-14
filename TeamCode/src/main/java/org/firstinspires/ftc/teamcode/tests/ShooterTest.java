@@ -8,6 +8,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Constants;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.pedropathing.api.PoseFactory;
 
 // Full shooter test for outtake and turret
 @Config
@@ -16,6 +18,13 @@ public class ShooterTest extends OpMode {
     private Outtake outtake;
     private Turret turret;
     private Follower follower;
+    private final PoseFactory p = PoseFactory.degrees();
+    public Pose[] cellCoordinates = new Pose[]{
+            p.of(85, 59, 0),
+            p.of(59, 59, 0),
+            p.of(85, 85, 0),
+            p.of(59, 85, 0)
+    };
 
     public static double TARGET_RPM = 3000;
     public double currentTPS = 0;
@@ -27,7 +36,7 @@ public class ShooterTest extends OpMode {
     }
     @Override
     public void init() {
-        this.follower = Constants.create(opMode.hardwareMap);
+        this.follower = Constants.create(hardwareMap);
         this.outtake = new Outtake(this);
         this.turret = new Turret(this, follower);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -42,23 +51,23 @@ public class ShooterTest extends OpMode {
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
         if (gamepad1.left_trigger > 0.1){
-          robot.turret.rotateTo(robot.turret.angle - 1);
+          turret.rotateTo(turret.angle - 1);
           telemetry.addLine("ROTATING COUNTER CLOCKWISE");
         } else if (gamepad1.right_trigger > 0.1){
-          robot.turret.rotateTo(robot.turret.angle + 1);
+          turret.rotateTo(turret.angle + 1);
           telemetry.addLine("ROTATING CLOCKWISE");
         }
         if (gamepad2.dpad_up) {
-          robot.turret.lock(robot.cellCoordinates[0]);
+          turret.lock(cellCoordinates[0]);
           telemetry.addLine("LOCKED ON CELL 0");
         } else if (gamepad2.dpad_down) {
-          robot.turret.lock(robot.cellCoordinates[1]);
+          turret.lock(cellCoordinates[1]);
           telemetry.addLine("LOCKED ON CELL 1");
         } else if (gamepad2.dpad_right) {
-          robot.turret.lock(robot.cellCoordinates[2]);
+          turret.lock(cellCoordinates[2]);
           telemetry.addLine("LOCKED ON CELL 2");
         } else if (gamepad2.dpad_left) {
-          robot.turret.lock(robot.cellCoordinates[3]);
+          turret.lock(cellCoordinates[3]);
           telemetry.addLine("LOCKED ON CELL 3");
         }
         currentTPS = outtake.ballMotor.getVelocity();
