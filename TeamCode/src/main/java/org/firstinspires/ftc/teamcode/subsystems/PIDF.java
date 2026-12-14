@@ -20,7 +20,7 @@ public class PIDF {
       this.kF = kF;
     }
 
-    public double pid(double target, double current){
+    public double calculate(double current, double target){
         target = clamp(-1,1,target);
         current = clamp(-1,1,current);
 
