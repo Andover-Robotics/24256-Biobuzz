@@ -118,7 +118,7 @@ public class auto extends OpMode {
         robot.turret.lock(robot.cellCoordinates[lockCell]);
         Robot.lastPose = follower.pose();
         Scheduler.execute();
-        errorDetector.check();
+        errorDetector.check(0.0125);
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
