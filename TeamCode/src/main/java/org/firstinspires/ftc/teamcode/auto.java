@@ -23,7 +23,7 @@ public class auto extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Robot robot;
-    private final ErrorDetection errorDetector = new ErrorDetection(robot);
+    private final ErrorDetection errorDetector;
     private float outtakeDelay = 2000;
     private float intakeDelay = 500;
     private final double intakePowerIn = 1.0;
@@ -103,6 +103,7 @@ public class auto extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
+        errorDetector = new ErrorDetection(robot);
     }
 
     @Override
