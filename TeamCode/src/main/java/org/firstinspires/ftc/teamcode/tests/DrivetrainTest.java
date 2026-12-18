@@ -1,5 +1,4 @@
-package org.firstinspires.ftc.teamcode;
-
+package org.firstinspires.ftc.teamcode.tests;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -16,6 +15,6 @@ public class DrivetrainTest extends OpMode {
 
     @Override
     public void loop() {
-        robot.drivetrain.moveRobot(-gamepad2.left_stick_y, gamepad2.left_stick_x, gamepad2.right_stick_x);
+        drivetrain.moveRobot(-gamepad2.left_stick_y, gamepad2.left_stick_x, gamepad2.right_stick_x);
     }
 }

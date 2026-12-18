@@ -16,7 +16,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 @Autonomous(name = "Auto", group = "AutoMode")
-public class auto extends OpMode {
+public class automode extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private Robot robot;
@@ -69,7 +69,7 @@ public class auto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                robot.shoot(shooterSpeed, outtakeDelay),
+                robot.outtake.start(shooterSpeed, outtakeDelay),
                 follow(follower, path2()),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 waitMs(intakeDelay),
