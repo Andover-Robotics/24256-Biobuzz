@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.api.Paths;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -42,6 +43,7 @@ public class automode extends OpMode {
     private final Pose path6Start = poseFactory.of(59, 119, 90);
     private final Pose path6 = poseFactory.of(9.5948, 107.4177, 180);
     private final Pose path6Control1 = poseFactory.of(31.0358, 99.9829, 0);
+
     public Path path1() {
         return Paths.line(start, path1).tangent();
     }
@@ -66,23 +68,33 @@ public class automode extends OpMode {
         return Paths.curve(path6Start, path6Control1, path6).linear(path6Start, path6);
     }
 
+    private Command shoot(double speed, Runnable aim) {
+        return sequential(
+                infinite(() -> {
+                    aim.run();
+                    robot.outtake.start(speed);
+                }).raceWith(waitMs(outtakeDelay)),
+                instant(() -> robot.outtake.stop())
+        );
+    }
+
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                instant(() ->robot.outtake.start(shooterSpeed)),
-                follow(follower, path2()),
+                shoot(shooterSpeed, () -> robot.turret.lock(robot.cellCoordinates[shot1Cell])),
                 instant(() -> robot.intake.intake(intakePowerIn)),
+                follow(follower, path2()),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
-                instant(() -> robot.turret.lock(robot.cellCoordinates[shot2Cell])),
                 follow(follower, path3()),
-                instant(() ->robot.outtake.start(reverseShooterSpeed)),
+                shoot(reverseShooterSpeed, () -> robot.turret.lock(robot.cellCoordinates[shot2Cell])),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 follow(follower, path4()),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
                 follow(follower, path5()),
-                instant(() ->robot.outtake.start(reverseShooterSpeed)),
+                shoot(reverseShooterSpeed, () -> robot.turret.rotateTo(0)),
+
                 follow(follower, path6())
         );
     }
@@ -94,7 +106,7 @@ public class automode extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
-        robot.turret.lock(robot.cellCoordinates[shot1Cell]);
+        robot.turret.rotateTo(0);
     }
 
     @Override
@@ -104,6 +116,8 @@ public class automode extends OpMode {
 
     @Override
     public void loop() {
+        follower.update();
+        Robot.lastPose = follower.pose();
         Scheduler.execute();
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());

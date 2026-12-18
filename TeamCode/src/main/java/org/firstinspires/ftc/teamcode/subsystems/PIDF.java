@@ -55,7 +55,7 @@ public class PIDF {
         }
         integralTerm = kI * integral;
 
-        double output = feedforward + proportion + intgeralTerm + derivativeTerm;
+        double output = feedforward + proportion + integralTerm + derivativeTerm;
         output = clamp(-MAX_OUT, MAX_OUT, output);
         previousError = error;
         previousTime = currentTime;

@@ -14,8 +14,7 @@ public class Outtake {
     public final OpMode opMode;
     public final DcMotorEx ballMotor;
     public final DcMotorEx ballMotorSupport;
-    public final PIDF controller = new PIDF(kP, 0, 0, kF);
-    public boolean isRunning;
+    public final PIDFController controller = new PIDFController(kP, 0, 0, kF);    public boolean isRunning;
     public double toggleTarget = 1400; // THIS IS ON PURPOUSE THIS IS 3000RPM
     public double targetSpeed;
     public final double CLOSED = 1;
