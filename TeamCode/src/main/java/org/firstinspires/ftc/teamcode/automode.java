@@ -69,20 +69,20 @@ public class automode extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                robot.outtake.start(shooterSpeed, outtakeDelay),
+                instant(() ->robot.outtake.start(shooterSpeed)),
                 follow(follower, path2()),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
-                instant(() -> robot.turret.setTarget(robot.cellCoordinates[shot2Cell])),
+                instant(() -> robot.turret.lock(robot.cellCoordinates[shot2Cell])),
                 follow(follower, path3()),
-                robot.shoot(reverseShooterSpeed, outtakeDelay),
+                instant(() ->robot.outtake.start(reverseShooterSpeed)),
                 instant(() -> robot.intake.intake(intakePowerIn)),
                 follow(follower, path4()),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
                 follow(follower, path5()),
-                robot.shoot(reverseShooterSpeed, outtakeDelay),
+                instant(() ->robot.outtake.start(reverseShooterSpeed)),
                 follow(follower, path6())
         );
     }
@@ -94,7 +94,7 @@ public class automode extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
-        robot.turret.setTarget(robot.cellCoordinates[shot1Cell]);
+        robot.turret.lock(robot.cellCoordinates[shot1Cell]);
     }
 
     @Override
@@ -104,7 +104,6 @@ public class automode extends OpMode {
 
     @Override
     public void loop() {
-        robot.update();
         Scheduler.execute();
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
