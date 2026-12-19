@@ -13,7 +13,7 @@ public class Intake {
         this.opMode = opMode;
         this.ballMotorOne = opMode.hardwareMap.get(DcMotorEx.class, "ballMotorOne");
         this.ballMotorTwo = opMode.hardwareMap.get(DcMotorEx.class, "ballMotorTwo");
-        ballMotorTwo.setDirection(DcMotorSimple.Direction.FORWARD);
+        ballMotorTwo.setDirection(DcMotorSimple.Direction.REVERSE);
         ballMotorOne.setDirection(DcMotorSimple.Direction.FORWARD);
 
         this.isRunning = false;
