@@ -21,6 +21,13 @@ public class IntakeTest extends OpMode {
 
     @Override
     public void loop() {
+
+        if (gamepad2.square) {
+            intake.intake();
+        } else {
+            intake.stop();
+        }
+        /*
         if (!toggle){
           if (gamepad2.left_trigger > 0.1 && gamepad2.right_trigger < 0.1){
             intake.intake(gamepad2.right_trigger);
@@ -37,6 +44,8 @@ public class IntakeTest extends OpMode {
 
         prevX = gamepad2.x;
         prevSq = gamepad2.square;
+        ______________________________________________
+        */
 
         /* double[] actualIntakeSpeed = {
                 intake.ballMotorOne.getVelocity(),
