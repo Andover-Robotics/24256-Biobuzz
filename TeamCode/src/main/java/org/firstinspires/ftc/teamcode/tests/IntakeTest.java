@@ -38,7 +38,7 @@ public class IntakeTest extends OpMode {
         prevX = gamepad2.x;
         prevSq = gamepad2.square;
 
-        double[] actualIntakeSpeed = {
+        /* double[] actualIntakeSpeed = {
                 intake.ballMotorOne.getVelocity(),
                 intake.ballMotorTwo.getVelocity()
         };
@@ -55,12 +55,13 @@ public class IntakeTest extends OpMode {
         }
         if (intakeJamTime > 1){
             jam = true;
-        }
+        } 
+        */
 
-        telemetry.addData("intake power: ", intake.ballMotorOne.getPower());
-        telemetry.addData("toggle mode: ", intake.isRunning);
-        telemetry.addData("intake speed: ", intake.ballMotorOne.getVelocity());
-        telemetry.addData("jam: ", jam);
+        telemetry.addData("intake power", intake.ballMotorOne.getPower());
+        telemetry.addData("toggle mode", intake.isRunning);
+        telemetry.addData("intake speed", intake.ballMotorOne.getVelocity());
+        telemetry.addData("jam", jam);
 
         telemetry.update();
     }
