@@ -20,21 +20,9 @@ public class FlowerIntakeTest extends OpMode {
     }
 
     public void loop() {
-        if(gamepad2.right_bumper){
-            flowerIntake.open();
-        }
-
-
-        if(gamepad2.left_bumper){
-            flowerIntake.close();
-        }
-
-
         if(gamepad2.square && !prevSq){
             flowerIntake.toggle();
         }
-
-
         prevSq = gamepad2.square;
     }
 }
