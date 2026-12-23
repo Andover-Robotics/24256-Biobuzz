@@ -24,6 +24,9 @@ public class FlowerIntakeTest extends OpMode {
             flowerIntake.toggle();
         }
         prevSq = gamepad2.square;
+
+        telemetry.addData("isOpen", isOpen);
+        telemetry.update();
     }
 }
 
