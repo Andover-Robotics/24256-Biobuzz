@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
+import org.opencv.video.DISOpticalFlow;
 
 
 @TeleOp (name = "Flower Intake Test", group = "testing")
@@ -13,7 +14,6 @@ public class FlowerIntakeTest extends OpMode {
     private FlowerIntake flowerIntake;
     private boolean prevSq;
 
-    FlowerIntakeTest()
 
 
     public void init(){
@@ -27,6 +27,7 @@ public class FlowerIntakeTest extends OpMode {
         }
         prevSq = gamepad2.square;
 
+        boolean isOpen = false;
         telemetry.addData("isOpen", isOpen);
         telemetry.update();
     }
@@ -41,7 +42,6 @@ public class FlowerIntakeTest extends OpMode {
     }
 }
 
-}
 
-/* for flower_intake it is not imported correctly yet so ignore the errors up top */
+
 
