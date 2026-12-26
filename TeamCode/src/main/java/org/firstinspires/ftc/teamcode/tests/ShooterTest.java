@@ -1,9 +1,11 @@
-package org.firstinspires.ftc.teamcode.tests;
+/* package org.firstinspires.ftc.teamcode.tests;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.Constants;
@@ -50,6 +52,7 @@ public class ShooterTest extends OpMode {
             outtake.stop();
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
+        Robot robot;
         if (gamepad1.left_trigger > 0.1){
           turret.rotateTo(turret.angle - 1);
           telemetry.addLine("ROTATING COUNTER CLOCKWISE");
@@ -79,3 +82,4 @@ public class ShooterTest extends OpMode {
         telemetry.update();
     }
 }
+*/

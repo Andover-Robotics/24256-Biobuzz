@@ -11,13 +11,14 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 public class OuttakeTest extends OpMode {
     private Outtake outtake;
 
-    public static double TARGET_RPM = 3000; //3000 RPM = 1400TPS WE DID IN THE OUTTAKE.JAVA FOR TOGGLE
+    public static double TARGET_RPM = 3500; //3000 RPM = 1400TPS WE DID IN THE OUTTAKE.JAVA FOR TOGGLE
     public double currentTPS = 0;
     public double toTPS(double RPM){
         return (RPM * 28) / 60;
     }
     public double toRPM(double TPS){
         return (TPS * 60) / 28;
+
     }
     @Override
     public void init() {
@@ -34,12 +35,12 @@ public class OuttakeTest extends OpMode {
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
         currentTPS = outtake.ballMotor.getVelocity();
+        telemetry.addData("motor powerr", outtake.ballMotor.getPower());
         telemetry.addData("Target RPM", TARGET_RPM);
         telemetry.addData("Current RPM", toRPM(currentTPS));
         telemetry.addData("Support RPM", toRPM(outtake.ballMotorSupport.getVelocity()));
         telemetry.addData("Current kP", Outtake.kP);
         telemetry.addData("Current kF", Outtake.kF);
         telemetry.update();
-
     }
 }
