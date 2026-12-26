@@ -30,14 +30,16 @@ public class FlowerIntakeTest extends OpMode {
         boolean isOpen = false;
         telemetry.addData("isOpen", isOpen);
         telemetry.update();
+
+        @Override
+        public void updateTelemetry(Telemetry telemetry) {
+            super.updateTelemetry(telemetry);
+            telemetry.addData("servo position", flowerIntake.flowerServo1.getPosition());
+            telemetry.addData("servo position", flowerIntake.flowerServo2.getPosition());
+
+            telemetry.update();
     }
 
-    @Override
-    public void updateTelemetry(Telemetry telemetry) {
-        super.updateTelemetry(telemetry);
-        telemetry.addData("servo position", flowerIntake.flowerServo1.getPosition());
-        telemetry.addData("servo position", flowerIntake.flowerServo2.getPosition());
 
-        telemetry.update();
     }
 }
