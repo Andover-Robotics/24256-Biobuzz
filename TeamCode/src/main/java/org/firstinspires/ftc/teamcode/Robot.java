@@ -17,7 +17,7 @@ public class Robot {
     public final Intake intake;
     public final Outtake outtake;
     public final Turret turret;
-    private final MAX_TPS = 2800;
+    private final int MAX_TPS = 2800;
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
             p.of(85, 59, 0),
@@ -41,13 +41,14 @@ public class Robot {
 
     public double findShooterVelocity(Pose target){
         Pose current = follower.pose();
-        double distance = Math.sqrt(Math.pow(target.x - current.x, 2) + Math.pow(target.y - current.y, 2));
+        double distance = Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2));
         if (distance < 1) {return MAX_TPS;}
-        double targetVelocity = (1/(Math.sqrt(Math.pow(target.x - current.x, 2) + Math.pow(target.y - current.y, 2)))) * MAX_TPS;
+        double targetVelocity = (1/(Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2)))) * MAX_TPS;
         return targetVelocity;
     }
 
     //TODO: Create a periodic method updating everything
     //TODO: Create a timed shooting command that can be reused
     //TODO: (cont) more robust than doing it based on outtake start/stop
+
 }
