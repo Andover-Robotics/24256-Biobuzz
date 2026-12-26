@@ -27,8 +27,31 @@ public class IntakeTest extends OpMode {
             intake.stop();
         }
 
+        boolean jammed = false;
+        double[] actualIntakeSpeed = {
+                intake.ballMotorOne.getVelocity(),
+                intake.ballMotorTwo.getVelocity()
+        };
+
+        double[] expectedIntakeSpeed = {
+                2800*(intake.ballMotorOne.getPower()),
+                2800*(intake.ballMotorTwo.getPower())
+        };
+
+        for (int i = 0 ; i < 2; i++) {
+            jammed = true;
+            if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]){
+                intakeJamTime += 0.0125;
+            }
+        }
+        if (intakeJamTime > 1){
+            jam = true;
+        } else if (!jammed){
+            intakeJamTime = 0;
+        }
+
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
-        telemetry.addData("toggle mode", intake.isRunning);
+        telemetry.addData("intake running", intake.isRunning);
         telemetry.addData("intake speed", intake.ballMotorOne.getVelocity());
         telemetry.addData("jam", jam);
 
