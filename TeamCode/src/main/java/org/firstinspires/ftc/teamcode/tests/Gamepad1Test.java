@@ -10,6 +10,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 public class Gamepad1Test extends OpMode {
     private Intake intake;                          //Gamepad1Test includes both Intake and Drivetrain Test files
     private Drivetrain drivetrain;
+    private double intakeJamTime = 0;
+    private boolean jam = false;
 
     @Override
     public void init() {
@@ -24,6 +26,30 @@ public class Gamepad1Test extends OpMode {
             intake.intake();
         } else {
             intake.stop();
+        }
+
+        
+        boolean jammed = false;
+        double[] actualIntakeSpeed = {
+                intake.ballMotorOne.getVelocity(),
+                intake.ballMotorTwo.getVelocity()
+        };
+
+        double[] expectedIntakeSpeed = {
+                2800*(intake.ballMotorOne.getPower()),
+                2800*(intake.ballMotorTwo.getPower())
+        };
+
+        for (int i = 0 ; i < 2; i++) {
+            jammed = true;
+            if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]){
+                intakeJamTime += 0.0125;
+            }
+        }
+        if (intakeJamTime > 1){
+            jam = true;
+        } else if (!jammed){
+            intakeJamTime = 0;
         }
 
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
