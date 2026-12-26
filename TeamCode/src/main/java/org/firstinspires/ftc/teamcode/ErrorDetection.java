@@ -55,6 +55,7 @@ public class ErrorDetection {
             bot.outtake.ballMotor.getVelocity(),
             bot.outtake.ballMotorSupport.getVelocity()
     };
+    boolean jammed = false;
 
     if (fault != Faults.NONE) {
       fix();
@@ -63,6 +64,7 @@ public class ErrorDetection {
 
     for (int i = 0; i < 4; i++) {
       if (expectedMotorSpeed[i] != actualMotorSpeed[i]) {
+        jammed = true;
         MotorJamTime += deltaTime;
         break;
       }
@@ -70,29 +72,42 @@ public class ErrorDetection {
     if (MotorJamTime >= MAX_TIME) {
       fault = Faults.MOTOR_JAM;
       return;
+    } else if (!jammed) {
+      MotorJamTime = 0;
     }
+    jammed = false;
 
     for (int i = 0; i < 2; i++) {
       if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]) {
+        jammed = true;
         IntakeJamTime += deltaTime;
         break;
       }
     }
+
     if (IntakeJamTime >= MAX_TIME) {
       fault = Faults.INTAKE_JAM;
       return;
+    } else if (!jammed) {
+      IntakeJamTime = 0;
     }
+    jammed = false;
 
     for (int i = 0; i < 2; i++) {
       if (expectedOuttakeSpeed[i] != actualOuttakeSpeed[i]) {
+        jammed = true;
         OuttakeJamTime += deltaTime;
         break;
       }
     }
+
     if (OuttakeJamTime >= MAX_TIME) {
       fault = Faults.OUTTAKE_JAM;
       return;
+    } else if (!jammed) {
+      OuttakeJamTime = 0;
     }
+    jammed = false;
   }
 
   private double powerToTPS(double power) {
