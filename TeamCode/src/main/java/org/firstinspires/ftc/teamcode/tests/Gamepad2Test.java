@@ -32,7 +32,7 @@ public class Gamepad2Test extends OpMode {
 
     @Override
     public void loop() {
-        if (gamepad1.right_bumper) {
+        if (gamepad2.right_bumper) {
             outtake.start(toTPS(TARGET_RPM));
         } else {
             outtake.stop();
