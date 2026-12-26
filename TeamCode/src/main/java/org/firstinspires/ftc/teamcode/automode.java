@@ -8,6 +8,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.api.Paths;
+import org.firstinspires.ftc.teamcode.ErrorDetection;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.infinite;
@@ -20,6 +21,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 public class automode extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
+    private ErrorDetection detector;
     private Robot robot;
     private float outtakeDelay = 2000;
     private float intakeDelay = 500;
@@ -103,6 +105,7 @@ public class automode extends OpMode {
     public void init() {
         Scheduler.reset();
         robot = new Robot(this);
+        detector = new ErrorDetection(robot);
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
@@ -119,10 +122,12 @@ public class automode extends OpMode {
         follower.update();
         Robot.lastPose = follower.pose();
         Scheduler.execute();
+        detector.check(0.0125);
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
+        telemetry.addData("Fault", detector.fault);
         telemetry.update();
     }
 }
