@@ -49,7 +49,7 @@ public class Gamepad2Test extends OpMode {
         telemetry.addData("Support RPM", toRPM(outtake.ballMotorSupport.getVelocity()));
         telemetry.addData("Current kP", Outtake.kP);
         telemetry.addData("Current kF", Outtake.kF);
-        telemetry.addData("Flower Intake Open", flowerIntake.isOpen)
+        telemetry.addData("Flower Intake Open", flowerIntake.isOpen);
         telemetry.update();
     }
 }
