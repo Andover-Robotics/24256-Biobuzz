@@ -29,7 +29,7 @@ public class Gamepad1Test extends OpMode {
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
         telemetry.addData("intake speed", intake.ballMotorOne.getVelocity());
         telemetry.addData("jam", jam);
-        telemetry.addData("isRunning", intake.isRunning);
+        telemetry.addData("intake running", intake.isRunning);
         telemetry.update();
     }
 }
