@@ -28,10 +28,10 @@ public class ErrorDetection {
 
   public void check(double deltaTime) {
     double[] expectedMotorSpeed = {
-            powerToTPS(bot.drivetrain.frontLeftMotor.getPower()),
-            powerToTPS(bot.drivetrain.frontRightMotor.getPower()),
-            powerToTPS(bot.drivetrain.backLeftMotor.getPower()),
-            powerToTPS(bot.drivetrain.backRightMotor.getPower())
+            powerToTPS(bot.drivetrain.fl.getPower()),
+            powerToTPS(bot.drivetrain.fr.getPower()),
+            powerToTPS(bot.drivetrain.bl.getPower()),
+            powerToTPS(bot.drivetrain.br.getPower())
     };
     double[] expectedIntakeSpeed = {
             powerToTPS(bot.intake.ballMotorOne.getPower()),
@@ -42,10 +42,10 @@ public class ErrorDetection {
             powerToTPS(bot.outtake.ballMotorSupport.getPower())
     };
     double[] actualMotorSpeed = {
-            bot.drivetrain.frontLeftMotor.getPower(),
-            bot.drivetrain.frontRightMotor.getPower(),
-            bot.drivetrain.backLeftMotor.getPower(),
-            bot.drivetrain.backRightMotor.getPower()
+            bot.drivetrain.fl.getPower(),
+            bot.drivetrain.fr.getPower(),
+            bot.drivetrain.bl.getPower(),
+            bot.drivetrain.br.getPower()
     };
     double[] actualIntakeSpeed = {
             bot.intake.ballMotorOne.getVelocity(),

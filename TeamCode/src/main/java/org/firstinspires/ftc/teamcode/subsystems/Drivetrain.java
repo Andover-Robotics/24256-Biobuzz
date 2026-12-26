@@ -10,10 +10,10 @@ public class Drivetrain {
     public Drivetrain(OpMode opMode){
 
         this.opMode = opMode;
-        fl = opMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
-        bl = opMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
-        fr = opMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
-        br = opMode.hardwareMap.get(DcMotor.class, "backRightMotor");
+        fl = opMode.hardwareMap.get(DcMotor.class, "fl");
+        bl = opMode.hardwareMap.get(DcMotor.class, "bl");
+        fr = opMode.hardwareMap.get(DcMotor.class, "fr");
+        br = opMode.hardwareMap.get(DcMotor.class, "br");
 
         fr.setDirection(DcMotor.Direction.REVERSE);
         br.setDirection(DcMotor.Direction.REVERSE);
