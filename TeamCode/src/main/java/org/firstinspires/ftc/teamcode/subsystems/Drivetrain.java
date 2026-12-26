@@ -2,25 +2,25 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 public class Drivetrain {
-    public final DcMotor frontLeftMotor;
-    public final DcMotor backLeftMotor;
-    public final DcMotor frontRightMotor;
-    public final DcMotor backRightMotor;
+    public final DcMotor fl;
+    public final DcMotor bl;
+    public final DcMotor fr;
+    public final DcMotor br;
     private final OpMode opMode;
     public Drivetrain(OpMode opMode){
 
         this.opMode = opMode;
-        frontLeftMotor = opMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
-        backLeftMotor = opMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
-        frontRightMotor = opMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
-        backRightMotor = opMode.hardwareMap.get(DcMotor.class, "backRightMotor");
+        fl = opMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
+        bl = opMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
+        fr = opMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
+        br = opMode.hardwareMap.get(DcMotor.class, "backRightMotor");
 
-        frontRightMotor.setDirection(DcMotor.Direction.REVERSE);
-        backRightMotor.setDirection(DcMotor.Direction.REVERSE);
-        frontLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        backLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        frontRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        fr.setDirection(DcMotor.Direction.REVERSE);
+        br.setDirection(DcMotor.Direction.REVERSE);
+        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     public void moveRobot(double lsy, double lsx, double rsx) {
@@ -29,9 +29,9 @@ public class Drivetrain {
         double rx = rsx;
 
         double denominator = Math.max(Math.abs(y) + Math.abs(x)  + Math.abs(rx), 1);
-        frontLeftMotor.setPower((y + x + rx) / denominator);
-        backLeftMotor.setPower((y - x + rx) / denominator);
-        frontRightMotor.setPower((y - x - rx) / denominator);
-        backRightMotor.setPower((y + x - rx) / denominator);
+        fl.setPower((y + x + rx) / denominator);
+        bl.setPower((y - x + rx) / denominator);
+        fr.setPower((y - x - rx) / denominator);
+        br.setPower((y + x - rx) / denominator);
     }
 }
