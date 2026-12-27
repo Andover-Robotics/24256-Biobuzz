@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Constants {
     public static MecanumConfig drivetrainConfig = new MecanumConfig(
             c -> {
-                // names and directions have to match Drivetrain.java
+                // NAMES AND DIRECTIONS MUST MATCH Drivetrain.java
                 c.frontLeftName.set("frontLeftMotor");
                 c.backLeftName.set("backLeftMotor");
                 c.frontRightName.set("frontRightMotor");
@@ -25,8 +25,8 @@ public class Constants {
 
                 c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-                c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
 
                 c.manualBrakeMode.set(true);
             }

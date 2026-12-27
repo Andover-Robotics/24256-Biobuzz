@@ -3,6 +3,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
+import com.seattlesolvers.solverslib.util.InterpLUT;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
@@ -17,12 +18,12 @@ public class Robot {
     public final Intake intake;
     public final Outtake outtake;
     public final Turret turret;
-    // PLACEHOLDERS: measure these on the robot
-    private final double MIN_DIST = 24;   // closest spot we shoot from
-
-    private final double MAX_DIST = 100;  // farthest spot we shoot from (inches)
-    private final double MIN_TPS = 1400;  // speed that scores from MIN_DIST
-    private final double MAX_TPS = 2800;  // speed that scores from MAX_DIST
+    // {distance in inches, shooter speed that scores from there}
+    // PLACEHOLDERS: add the lines from Shooter Tuning here, smallest distance first
+    private final InterpLUT shooterTable = new InterpLUT()
+            .add(24, 1400)
+            .add(100, 2800)
+            .createLUT();
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
             p.of(85, 59, 0),
@@ -47,9 +48,7 @@ public class Robot {
     public double findShooterVelocity(Pose target){
         Pose current = follower.pose();
         double distance = Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2));
-        double t = (distance - MIN_DIST) / (MAX_DIST - MIN_DIST); // 0 = closest, 1 = farthest
-        t = Math.max(0, Math.min(1, t));
-        return MIN_TPS + t * (MAX_TPS - MIN_TPS);
+        return shooterTable.get(distance); // fills in the speeds between the distances in the table
     }
 
     //TODO: Create a periodic method updating everything

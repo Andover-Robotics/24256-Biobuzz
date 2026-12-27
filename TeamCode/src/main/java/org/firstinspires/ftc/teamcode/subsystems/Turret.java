@@ -10,7 +10,7 @@ public class Turret {
     private final PoseFactory p = PoseFactory.degrees();
     public final double maxAngle = 150;
     public final double minAngle = -150;
-    public final double servoRange = 300;
+    public final double servoRange = 315;
     public final double centerPosition = 0.5;
     public final Servo rotationServo;
     public double angle;
@@ -27,8 +27,7 @@ public class Turret {
                 target.y() - current.y(),
                 target.x() - current.x()
         ));
-        rotateTo(targetAngle - Math.toDegrees(current.heading()));
-    }
+        rotateTo(targetAngle - Math.toDegrees(current.heading()) + 180);    }
     public void rotateTo(double target) {
         angle = target;
         while (this.angle > 180) this.angle -= 360;
