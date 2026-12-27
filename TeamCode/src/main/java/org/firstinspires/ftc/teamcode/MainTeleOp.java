@@ -36,28 +36,29 @@ public class MainTeleOp extends OpMode {
         if (gamepad2.b) {
             robot.outtake.stop();
         } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
-            if (cellTarget == 4){
-              robot.outtake.start(shooterSpeed);
+            if (cellTarget == 4){ // no cell picked yet, so use the normal speed
+                robot.outtake.start(shooterSpeed);
+            } else {
+                robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             }
-            robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
         }
 
 
         if (gamepad2.dpad_up) {
-          robot.turret.lock(robot.cellCoordinates[0]);
-          cellTarget = 0;
+            robot.turret.lock(robot.cellCoordinates[0]);
+            cellTarget = 0;
         }
         if (gamepad2.dpad_down) {
-          robot.turret.lock(robot.cellCoordinates[1]);
-          cellTarget = 1;
+            robot.turret.lock(robot.cellCoordinates[1]);
+            cellTarget = 1;
         }
         if (gamepad2.dpad_right) {
-          robot.turret.lock(robot.cellCoordinates[2]);
-          cellTarget = 2;
+            robot.turret.lock(robot.cellCoordinates[2]);
+            cellTarget = 2;
         }
         if (gamepad2.dpad_left) {
-          robot.turret.lock(robot.cellCoordinates[3]);
-          cellTarget = 3;
+            robot.turret.lock(robot.cellCoordinates[3]);
+            cellTarget = 3;
         }
 
         if (gamepad2.left_bumper) {

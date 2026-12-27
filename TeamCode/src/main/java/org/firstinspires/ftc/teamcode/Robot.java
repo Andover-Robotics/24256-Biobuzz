@@ -17,7 +17,12 @@ public class Robot {
     public final Intake intake;
     public final Outtake outtake;
     public final Turret turret;
-    private final int MAX_TPS = 2800;
+    // PLACEHOLDERS: measure these on the robot
+    private final double MIN_DIST = 24;   // closest spot we shoot from
+
+    private final double MAX_DIST = 100;  // farthest spot we shoot from (inches)
+    private final double MIN_TPS = 1400;  // speed that scores from MIN_DIST
+    private final double MAX_TPS = 2800;  // speed that scores from MAX_DIST
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
             p.of(85, 59, 0),
@@ -42,9 +47,9 @@ public class Robot {
     public double findShooterVelocity(Pose target){
         Pose current = follower.pose();
         double distance = Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2));
-        if (distance < 1) {return MAX_TPS;}
-        double targetVelocity = (1/(Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2)))) * MAX_TPS;
-        return targetVelocity;
+        double t = (distance - MIN_DIST) / (MAX_DIST - MIN_DIST); // 0 = closest, 1 = farthest
+        t = Math.max(0, Math.min(1, t));
+        return MIN_TPS + t * (MAX_TPS - MIN_TPS);
     }
 
     //TODO: Create a periodic method updating everything

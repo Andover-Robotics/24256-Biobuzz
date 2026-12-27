@@ -122,7 +122,7 @@ public class automode extends OpMode {
         follower.update();
         Robot.lastPose = follower.pose();
         Scheduler.execute();
-        detector.check(0.0125);
+        //detector.check(0.0125); // off until the jam check is tested on the robot
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
