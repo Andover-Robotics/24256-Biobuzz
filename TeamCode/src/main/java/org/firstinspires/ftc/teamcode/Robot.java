@@ -7,7 +7,6 @@ import com.seattlesolvers.solverslib.util.InterpLUT;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 public class Robot {
     public final OpMode opMode;
@@ -17,7 +16,6 @@ public class Robot {
     public final Drivetrain drivetrain;
     public final Intake intake;
     public final Outtake outtake;
-    public final Turret turret;
     // {distance in inches, shooter speed that scores from there}
     // PLACEHOLDERS: add the lines from Shooter Tuning here, smallest distance first
     private final InterpLUT shooterTable = new InterpLUT()
@@ -42,13 +40,21 @@ public class Robot {
         drivetrain = new Drivetrain(opMode);
         intake = new Intake(opMode);
         outtake = new Outtake(opMode);
-        turret = new Turret(opMode, follower);
     }
 
     public double findShooterVelocity(Pose target){
         Pose current = follower.pose();
         double distance = Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2));
         return shooterTable.get(distance); // fills in the speeds between the distances in the table
+    }
+
+    public void aim(Pose target){
+        Pose current = follower.pose();
+        double targetAngle = Math.toDegrees(Math.atan2(
+                target.y() - current.y(),
+                target.x() - current.x()
+        ));
+        follower.hold(p.of(current.x(), current.y(), targetAngle + 180));
     }
 
     //TODO: Create a periodic method updating everything

@@ -5,7 +5,6 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Constants;
 import com.pedropathing.follower.Follower;
@@ -16,7 +15,6 @@ import com.pedropathing.api.PoseFactory;
 @TeleOp(name = "Intake and Shooter Test", group = "testing")
 public class IntakeShooterTest extends OpMode {
     private Outtake outtake;
-    private Turret turret;
     private Intake intake;
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
@@ -39,7 +37,6 @@ public class IntakeShooterTest extends OpMode {
     public void init() {
         this.follower = Constants.create(hardwareMap);
         this.outtake = new Outtake(this);
-        this.turret = new Turret(this, follower);
         this.intake = new Intake(this);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
     }
@@ -52,26 +49,6 @@ public class IntakeShooterTest extends OpMode {
         } else if (gamepad1.left_trigger > 0.1) {
             outtake.stop();
             telemetry.addLine("STOPPED THE OUTTAKE");
-        }
-        if (gamepad1.left_trigger > 0.1){
-          turret.rotateTo(turret.angle - 1);
-          telemetry.addLine("ROTATING COUNTER CLOCKWISE");
-        } else if (gamepad1.right_trigger > 0.1){
-          turret.rotateTo(turret.angle + 1);
-          telemetry.addLine("ROTATING CLOCKWISE");
-        }
-        if (gamepad2.dpad_up) {
-          turret.lock(cellCoordinates[0]);
-          telemetry.addLine("LOCKED ON CELL 0");
-        } else if (gamepad2.dpad_down) {
-          turret.lock(cellCoordinates[1]);
-          telemetry.addLine("LOCKED ON CELL 1");
-        } else if (gamepad2.dpad_right) {
-          turret.lock(cellCoordinates[2]);
-          telemetry.addLine("LOCKED ON CELL 2");
-        } else if (gamepad2.dpad_left) {
-          turret.lock(cellCoordinates[3]);
-          telemetry.addLine("LOCKED ON CELL 3");
         }
         if (gamepad1.right_bumper){
           intake.intake();

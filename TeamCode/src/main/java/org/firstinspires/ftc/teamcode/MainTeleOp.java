@@ -10,13 +10,11 @@ public class MainTeleOp extends OpMode {
     private Robot robot;
     private FlowerIntake flowerIntake;
     private boolean prevSquare = false;
-
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double turretSpeed = 2800;
     private final double shooterSpeed = 2800;
-    private final double turretStep = 1;
     private int cellTarget = 4;
+    private boolean isAiming = false;
 
     @Override
     public void init() {
@@ -30,7 +28,6 @@ public class MainTeleOp extends OpMode {
         robot.follower.update();
         if (gamepad1.x) robot.follower.setPose(PoseFactory.degrees().of(59, 10.8, 270));
         if (gamepad1.b) robot.follower.setPose(PoseFactory.degrees().of(85, 133.2, 90));
-        robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         if (gamepad1.right_bumper) {
             robot.intake.intake(intakePowerIn);
         } else if (gamepad1.left_bumper) {
@@ -48,39 +45,41 @@ public class MainTeleOp extends OpMode {
         if (gamepad2.b) {
             robot.outtake.stop();
         } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
-            if (cellTarget == 4){
+            if (cellTarget == 4) {
                 robot.outtake.start(shooterSpeed);
             } else {
                 robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             }
         }
 
-
+        isAiming = false;
         if (gamepad2.dpad_up) {
-            robot.turret.lock(robot.cellCoordinates[0]);
             cellTarget = 0;
+            isAiming = true;
         }
         if (gamepad2.dpad_down) {
-            robot.turret.lock(robot.cellCoordinates[1]);
             cellTarget = 1;
+            isAiming = true;
         }
         if (gamepad2.dpad_right) {
-            robot.turret.lock(robot.cellCoordinates[2]);
             cellTarget = 2;
+            isAiming = true;
         }
         if (gamepad2.dpad_left) {
-            robot.turret.lock(robot.cellCoordinates[3]);
             cellTarget = 3;
+            isAiming = true;
         }
 
-        if (cellTarget != 4) robot.turret.lock(robot.cellCoordinates[cellTarget]);
-
-        if (gamepad2.left_bumper) {
-            cellTarget = 4;
-            robot.turret.rotateTo(robot.turret.angle - turretStep);
-        } else if (gamepad2.a) {
-            cellTarget = 4;
-            robot.turret.rotateTo(robot.turret.angle + turretStep);
+        if (isAiming == true) {
+            if (!robot.follower.holding()) {
+                robot.drivetrain.moveRobot(0, 0, 0);
+                robot.aim(robot.cellCoordinates[cellTarget]);
+            }
+        } else {
+            if (robot.follower.holding()) {
+                robot.follower.stop();
+            }
+            robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
     }
 }

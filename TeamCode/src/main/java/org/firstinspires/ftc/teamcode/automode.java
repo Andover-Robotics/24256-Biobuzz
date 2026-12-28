@@ -75,8 +75,8 @@ public class automode extends OpMode {
 
     private Command shoot(int cell) {
         return sequential(
+                instant(() -> robot.aim(robot.cellCoordinates[cell])),
                 infinite(() -> {
-                    robot.turret.lock(robot.cellCoordinates[cell]);
                     robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cell]));
                 }).raceWith(sequential(
                         waitMs(spinUpDelay),
@@ -135,7 +135,6 @@ public class automode extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
-        robot.turret.rotateTo(0);
     }
 
     @Override
