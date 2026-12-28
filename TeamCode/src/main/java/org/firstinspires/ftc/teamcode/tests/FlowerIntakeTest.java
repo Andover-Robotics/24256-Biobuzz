@@ -31,7 +31,7 @@ public class FlowerIntakeTest extends OpMode {
     @Override
     public void updateTelemetry(Telemetry telemetry) {
         super.updateTelemetry(telemetry);
-        telemetry.addData("servo position", flowerIntake.flowerServo1.getPosition());
+        telemetry.addData("servo position", flowerIntake.flowerServo.getPosition());
 
         telemetry.update();
     }

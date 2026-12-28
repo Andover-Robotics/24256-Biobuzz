@@ -6,24 +6,24 @@ import com.qualcomm.robotcore.hardware.Servo;
 @Config
 public class FlowerIntake{
   public final OpMode opMode;
-  public final Servo flowerServo1;
+  public final Servo flowerServo;
   public static double OPEN = 0.4;
   public static double CLOSE = 0.6;
   public boolean isOpen;
 
   public FlowerIntake(OpMode opMode){
     this.opMode = opMode;
-    this.flowerServo1 = opMode.hardwareMap.get(Servo.class, "flowerServo1");
+    this.flowerServo = opMode.hardwareMap.get(Servo.class, "flowerServo");
     isOpen = false;
   }
 
   public void open(){
-    flowerServo1.setPosition(OPEN);
+    flowerServo.setPosition(OPEN);
     isOpen = true;
   }
 
   public void close(){
-    flowerServo1.setPosition(CLOSE);
+    flowerServo.setPosition(CLOSE);
     isOpen = false;
   }
 
