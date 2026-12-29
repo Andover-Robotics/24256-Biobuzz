@@ -26,7 +26,7 @@ public class IntakeTest extends OpMode {
         } else {
             intake.stop();
         }
-
+/*
         boolean jammed = false;
         double[] actualIntakeSpeed = {
                 intake.ballMotorOne.getVelocity(),
@@ -52,7 +52,7 @@ public class IntakeTest extends OpMode {
         if (jam = true){
             intake.intake(-0.6)
         }
-
+*/
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
         telemetry.addData("intake running", intake.isRunning);
         telemetry.addData("intake speed", intake.ballMotorOne.getVelocity());
