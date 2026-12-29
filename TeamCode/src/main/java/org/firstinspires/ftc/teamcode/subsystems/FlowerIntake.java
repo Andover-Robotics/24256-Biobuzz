@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class FlowerIntake{
   public final OpMode opMode;
   public final Servo flowerServo;
-  public static double OPEN = 0.4;
-  public static double CLOSE = 0.6;
+  public static double OPEN = 0.1 ;
+  public static double CLOSE = 1 ;
   public boolean isOpen;
 
   public FlowerIntake(OpMode opMode){
