@@ -49,6 +49,9 @@ public class IntakeTest extends OpMode {
         } else if (!jammed){
             intakeJamTime = 0;
         }
+        if (jam = true){
+            intake.intake(-0.6)
+        }
 
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
         telemetry.addData("intake running", intake.isRunning);
