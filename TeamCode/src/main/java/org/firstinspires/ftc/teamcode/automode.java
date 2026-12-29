@@ -20,34 +20,37 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 @Autonomous(name = "Auto", group = "AutoMode")
 public class automode extends OpMode {
     private Follower follower;
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    protected PoseFactory makeFactory() { return PoseFactory.degrees(); }
+    protected int cell(int redCell) { return redCell; }
+    private final PoseFactory poseFactory = makeFactory();
+    private float spinUpDelay = 1000;
     private ErrorDetection detector;
     private Robot robot;
     private float outtakeDelay = 2000;
     private float intakeDelay = 500;
+    private float flowerDelay = 1500;
+    private float driveLimit = 5000;
     private final double intakePowerIn = 1.0;
-    private final double shooterSpeed = 2800;
-    private final double reverseShooterSpeed = -shooterSpeed;
     private final int shot1Cell = 1;
     private final int shot2Cell = 3;
 
-    private final Pose start = poseFactory.of(59, 12, 0);
-    private final Pose path1 = poseFactory.of(59, 25, 90);
-    private final Pose path2Start = poseFactory.of(59, 25, 90);
+    private final Pose start = poseFactory.of(59, 10.8, 270);
+    private final Pose path1 = poseFactory.of(59, 25, 270);
+    private final Pose path2Start = poseFactory.of(59, 25, 270);
     private final Pose path2 = poseFactory.of(11, 12, 270);
     private final Pose path2Control1 = poseFactory.of(38.0127, 37.6866, 0);
     private final Pose path3Start = poseFactory.of(11, 12, 270);
-    private final Pose path3 = poseFactory.of(59, 119, 270);
-    private final Pose path3Control1 = poseFactory.of(18.7971, 115.1623, 0);
-    private final Pose path4Start = poseFactory.of(59, 119, 270);
-    private final Pose path4 = poseFactory.of(47, 130, 90);
+    private final Pose path3 = poseFactory.of(59, 119, 90);
+    private final Pose path3Control1 = poseFactory.of(36, 138, 0);
+    private final Pose path4Start = poseFactory.of(59, 119, 90);
+    private final Pose path4 = poseFactory.of(48, 130, 90);
     private final Pose path5 = poseFactory.of(59, 119, 90);
     private final Pose path6Start = poseFactory.of(59, 119, 90);
-    private final Pose path6 = poseFactory.of(9.5948, 107.4177, 180);
+    private final Pose path6 = poseFactory.of(12, 107.4177, 180);
     private final Pose path6Control1 = poseFactory.of(31.0358, 99.9829, 0);
 
     public Path path1() {
-        return Paths.line(start, path1).tangent();
+        return Paths.line(start, path1).constant(path1);
     }
 
     public Path path2() {
@@ -63,41 +66,64 @@ public class automode extends OpMode {
     }
 
     public Path path5() {
-        return Paths.line(path4, path5).constant(path5);
+        return Paths.line(path4, path5).linear(path4, path5);
     }
 
     public Path path6() {
         return Paths.curve(path6Start, path6Control1, path6).linear(path6Start, path6);
     }
 
-    private Command shoot(double speed, Runnable aim) {
+    private Command shoot(int cell) {
         return sequential(
+                instant(() -> robot.aim(robot.cellCoordinates[cell])),
                 infinite(() -> {
-                    aim.run();
-                    robot.outtake.start(speed);
-                }).raceWith(waitMs(outtakeDelay)),
-                instant(() -> robot.outtake.stop())
+                    robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cell]));
+                }).raceWith(sequential(
+                        waitMs(spinUpDelay),
+                        instant(() -> robot.intake.intake(intakePowerIn)),
+                        waitMs(outtakeDelay)
+                )),
+                instant(() -> {
+                    robot.outtake.stop();
+                    robot.intake.stop();
+                })
+        );
+    }
+
+    private Command go(Path path) {
+        return follow(follower, path).raceWith(waitMs(driveLimit));
+    }
+
+    public Path parkFromShot1() {
+        return Paths.curve(path1, poseFactory.of(36, 20, 0), path6).linear(path1, path6);
+    }
+
+    private Command oneTipRoutine() {
+        return sequential(
+                go(path1()),
+                shoot(cell(shot1Cell)),
+                go(parkFromShot1())
         );
     }
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                shoot(shooterSpeed, () -> robot.turret.lock(robot.cellCoordinates[shot1Cell])),
+                go(path1()),
+                shoot(cell(shot1Cell)),
                 instant(() -> robot.intake.intake(intakePowerIn)),
-                follow(follower, path2()),
+                go(path2()),
                 waitMs(intakeDelay),
                 instant(() -> robot.intake.stop()),
-                follow(follower, path3()),
-                shoot(reverseShooterSpeed, () -> robot.turret.lock(robot.cellCoordinates[shot2Cell])),
+                go(path3()),
+                shoot(cell(shot2Cell)),
                 instant(() -> robot.intake.intake(intakePowerIn)),
-                follow(follower, path4()),
-                waitMs(intakeDelay),
+                go(path4()),
+                waitMs(flowerDelay),
                 instant(() -> robot.intake.stop()),
-                follow(follower, path5()),
-                shoot(reverseShooterSpeed, () -> robot.turret.rotateTo(0)),
+                go(path5()),
+                shoot(cell(shot2Cell)),
 
-                follow(follower, path6())
+                go(path6())
         );
     }
 
@@ -109,12 +135,11 @@ public class automode extends OpMode {
         follower = robot.follower;
         follower.setPose(start);
         follower.update();
-        robot.turret.rotateTo(0);
     }
 
     @Override
     public void start() {
-        schedule(autoRoutine());
+        schedule(autoRoutine()); // backup schedule(oneTipRoutine());
     }
 
     @Override
@@ -122,7 +147,7 @@ public class automode extends OpMode {
         follower.update();
         Robot.lastPose = follower.pose();
         Scheduler.execute();
-        detector.check(0.0125);
+        //detector.check(0.0125); // off nutil we check jam cheker tested on robot
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
