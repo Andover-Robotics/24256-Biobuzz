@@ -50,7 +50,7 @@ public class IntakeTest extends OpMode {
             intakeJamTime = 0;
         }
         if (jam = true){
-            intake.intake(-0.6)
+            intake.intake(-0.6);
         }
 */
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
