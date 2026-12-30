@@ -27,16 +27,16 @@ public class OuttakeTest extends OpMode {
         Scheduler.reset();
         this.outtake = new Outtake(this);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        Scheduler.reset();
+        shootCommand = outtake.start(toTPS(TARGET_RPM));
         outtake.stop();
     }
 
     @Override
     public void loop() {
         if (gamepad1.right_bumper) {
-            Scheduler.schedule(outtake.start(toTPS(TARGET_RPM)));
+            Scheduler.schedule(shootCommand);
         } else {
-            Scheduler.cancel(outtake.start(toTPS(TARGET_RPM)));
+            Scheduler.cancel(shootCommand);
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
         Scheduler.execute();
