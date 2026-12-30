@@ -15,7 +15,7 @@ public class ErrorDetection {
   }
 
   public final Robot bot;
-  public final double MAX_TPS = 2800; // change this if it's wrong
+  public final double MAX_TPS = 3000; // change this if it's wrong
   public final double MAX_TIME = 0.5;
   public Faults fault = Faults.NONE;
   public double MotorJamTime = 0;
