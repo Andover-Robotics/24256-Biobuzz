@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
@@ -18,7 +17,6 @@ public class ErrorDetection {
   public final Robot bot;
   public final double MAX_TPS = 2800; // change this if it's wrong
   public final double MAX_TIME = 0.5;
-  public final double OUTTAKE_MAX_TIME = 1.5; // the flywheel needs longer to speed up
   public Faults fault = Faults.NONE;
   public double MotorJamTime = 0;
   public double IntakeJamTime = 0;
@@ -44,10 +42,10 @@ public class ErrorDetection {
             powerToTPS(bot.outtake.ballMotorSupport.getPower())
     };
     double[] actualMotorSpeed = {
-            ((DcMotorEx) bot.drivetrain.fl).getVelocity(),
-            ((DcMotorEx) bot.drivetrain.fr).getVelocity(),
-            ((DcMotorEx) bot.drivetrain.bl).getVelocity(),
-            ((DcMotorEx) bot.drivetrain.br).getVelocity()
+            bot.drivetrain.fl.getPower(),
+            bot.drivetrain.fr.getPower(),
+            bot.drivetrain.bl.getPower(),
+            bot.drivetrain.br.getPower()
     };
     double[] actualIntakeSpeed = {
             bot.intake.ballMotorOne.getVelocity(),
@@ -65,7 +63,7 @@ public class ErrorDetection {
     }
 
     for (int i = 0; i < 4; i++) {
-      if (isStuck(expectedMotorSpeed[i], actualMotorSpeed[i])) {
+      if (expectedMotorSpeed[i] != actualMotorSpeed[i]) {
         jammed = true;
         MotorJamTime += deltaTime;
         break;
@@ -80,7 +78,7 @@ public class ErrorDetection {
     jammed = false;
 
     for (int i = 0; i < 2; i++) {
-      if (isStuck(expectedIntakeSpeed[i], actualIntakeSpeed[i])) {
+      if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]) {
         jammed = true;
         IntakeJamTime += deltaTime;
         break;
@@ -96,25 +94,20 @@ public class ErrorDetection {
     jammed = false;
 
     for (int i = 0; i < 2; i++) {
-      if (isStuck(expectedOuttakeSpeed[i], actualOuttakeSpeed[i])) {
+      if (expectedOuttakeSpeed[i] != actualOuttakeSpeed[i]) {
         jammed = true;
         OuttakeJamTime += deltaTime;
         break;
       }
     }
 
-    if (OuttakeJamTime >= OUTTAKE_MAX_TIME) {
+    if (OuttakeJamTime >= MAX_TIME) {
       fault = Faults.OUTTAKE_JAM;
       return;
     } else if (!jammed) {
       OuttakeJamTime = 0;
     }
     jammed = false;
-  }
-
-  // jammed means we asked for real speed but it's going under 30% of it
-  private boolean isStuck(double expected, double actual) {
-    return Math.abs(expected) > 500 && Math.abs(actual) < 0.3 * Math.abs(expected);
   }
 
   private double powerToTPS(double power) {

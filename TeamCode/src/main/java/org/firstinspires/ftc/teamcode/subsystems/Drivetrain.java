@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
 public class Drivetrain {
     public final DcMotor fl;
     public final DcMotor bl;
@@ -12,14 +10,13 @@ public class Drivetrain {
     public Drivetrain(OpMode opMode){
 
         this.opMode = opMode;
-        fl = opMode.hardwareMap.get(DcMotor.class, "fl");
-        bl = opMode.hardwareMap.get(DcMotor.class, "bl");
-        fr = opMode.hardwareMap.get(DcMotor.class, "fr");
-        br = opMode.hardwareMap.get(DcMotor.class, "br");
-        fl.setDirection(DcMotor.Direction.REVERSE);
+        fl = opMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
+        bl = opMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
+        fr = opMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
+        br = opMode.hardwareMap.get(DcMotor.class, "backRightMotor");
+
+        fr.setDirection(DcMotor.Direction.REVERSE);
         br.setDirection(DcMotor.Direction.REVERSE);
-        fr.setDirection(DcMotor.Direction.FORWARD);
-        bl.setDirection(DcMotor.Direction.REVERSE);
         fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
