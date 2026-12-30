@@ -8,9 +8,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 @TeleOp (name = "Intake Test", group = "testing")
 public class IntakeTest extends OpMode {
     private Intake intake;
-    private boolean toggle = true;
-    private boolean prevX = false;
-    private boolean prevSq = false;
     private double intakeJamTime = 0;
     private boolean jam = false;
 
@@ -26,8 +23,9 @@ public class IntakeTest extends OpMode {
         } else {
             intake.stop();
         }
-/*
+
         boolean jammed = false;
+
         double[] actualIntakeSpeed = {
                 intake.ballMotorOne.getVelocity(),
                 intake.ballMotorTwo.getVelocity()
@@ -40,19 +38,21 @@ public class IntakeTest extends OpMode {
 
         for (int i = 0 ; i < 2; i++) {
             jammed = true;
-            if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]){
+            if (Math.abs(expectedIntakeSpeed[i] - actualIntakeSpeed[i]) > 500){
                 intakeJamTime += 0.0125;
             }
         }
+
         if (intakeJamTime > 1){
             jam = true;
         } else if (!jammed){
             intakeJamTime = 0;
         }
-        if (jam = true){
-            intake.intake(-0.6);
-        }
-*/
+        jammed = false;
+
+        // jam handling is 2 hard i dont wanna do it rn
+        // will finish one day
+        
         telemetry.addData("intake power", intake.ballMotorOne.getPower());
         telemetry.addData("intake running", intake.isRunning);
         telemetry.addData("intake speed", intake.ballMotorOne.getVelocity());
