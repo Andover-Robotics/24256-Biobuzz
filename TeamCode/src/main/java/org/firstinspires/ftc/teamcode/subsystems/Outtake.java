@@ -45,6 +45,7 @@ public class Outtake {
         this.gate = opMode.hardwareMap.get(Servo.class, "gate");
         isRunning = false;
     }
+    
     public void startShooting(double target){
         isRunning = true;
         targetSpeed = target;
@@ -65,19 +66,5 @@ public class Outtake {
                 waitMs(spinUpDelay),
                 instant(() -> gate.setPosition(OPEN))
         );
-    }
-
-    public void outtake(double target){
-        startShooting(target);
-        while (ballMotor.getVelocity < target){continue;}
-        gate.setPosition(OPEN);
-    }
-
-    public void stop(){
-        isRunning = false;
-        gate.setPosition(CLOSED);
-        ballMotor.setPower(0);
-        ballMotorSupport.setPower(0);
-        controller.reset();
     }
 }
