@@ -50,7 +50,7 @@ public class MainTeleOp extends OpMode {
         if (gamepad2.b) {
             robot.outtake.stop();
         } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
-            if (!cellTarget == 4) {
+            if (!(cellTarget == 4)) {
                 shooterCommand = robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             }
             if (!Scheduler.isScheduled(shooterCommand)){
