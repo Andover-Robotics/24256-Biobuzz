@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import com.pedropathing.api.PoseFactory;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
 
 @TeleOp(name = "Main TeleOp")
@@ -15,12 +17,15 @@ public class MainTeleOp extends OpMode {
     private final double shooterSpeed = 2800;
     private int cellTarget = 4;
     private boolean isAiming = false;
+    private Command shooterCommand;
 
     @Override
     public void init() {
         robot = new Robot(this);
         robot.follower.setPose(Robot.lastPose);
         flowerIntake = new FlowerIntake(this);
+        shooterCommand = robot.outtake.start(shooterSpeed);
+        isAiming = false;
     }
 
     @Override
@@ -45,32 +50,32 @@ public class MainTeleOp extends OpMode {
         if (gamepad2.b) {
             robot.outtake.stop();
         } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
-            if (cellTarget == 4) {
-                robot.outtake.start(shooterSpeed);
-            } else {
-                robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
+            if (!cellTarget == 4) {
+                shooterCommand = robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
+            }
+            if (!Scheduler.isScheduled(shooterCommand)){
+                Scheduler.schedule(shooterCommand);
             }
         }
 
-        isAiming = false;
         if (gamepad2.dpad_up) {
             cellTarget = 0;
             isAiming = true;
-        }
-        if (gamepad2.dpad_down) {
+        } else if (gamepad2.dpad_down) {
             cellTarget = 1;
             isAiming = true;
-        }
-        if (gamepad2.dpad_right) {
+        } else if (gamepad2.dpad_right) {
             cellTarget = 2;
             isAiming = true;
-        }
-        if (gamepad2.dpad_left) {
+        } else if (gamepad2.dpad_left) {
             cellTarget = 3;
             isAiming = true;
+        } else {
+            cellTarget = 4;
+            isAiming = false;
         }
 
-        if (isAiming == true) {
+        if (isAiming) {
             if (!robot.follower.holding()) {
                 robot.drivetrain.moveRobot(0, 0, 0);
                 robot.aim(robot.cellCoordinates[cellTarget]);
