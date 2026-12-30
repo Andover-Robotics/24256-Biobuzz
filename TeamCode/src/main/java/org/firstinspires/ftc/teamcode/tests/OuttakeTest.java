@@ -34,7 +34,10 @@ public class OuttakeTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.right_bumper) {
-            Scheduler.schedule(shootCommand);
+            if (!Scheduler.isScheduled(shootCommand)){
+              Scheduler.schedule(shootCommand);
+            }
+            telemetry.addLine("OUTTAKE RUNNING");
         } else {
             Scheduler.cancel(shootCommand);
             telemetry.addLine("STOPPED THE OUTTAKE");
