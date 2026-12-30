@@ -14,7 +14,7 @@ public class MainTeleOp extends OpMode {
     private boolean prevSquare = false;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double shooterSpeed = 2800;
+    private final double shooterSpeed = 1400;
     private int cellTarget = 4;
     private boolean isAiming = false;
     private Command shooterCommand;
