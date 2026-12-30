@@ -42,7 +42,7 @@ public class Outtake {
         this.ballMotorSupport.setDirection(DcMotorSimple.Direction.FORWARD);
         this.ballMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.ballMotorSupport.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        this.gate = opMode.hardwareMap.get(Servo.class, "gate");  // for now out bcuz we dont got the gate yet
+        this.gate = opMode.hardwareMap.get(Servo.class, "gate");
         isRunning = false;
     }
     public void startShooting(double target){
@@ -67,19 +67,17 @@ public class Outtake {
         );
     }
 
+    public void outtake(double target){
+        startShooting(target);
+        while (ballMotor.getVelocity < target){continue;}
+        gate.setPosition(OPEN);
+    }
+
     public void stop(){
         isRunning = false;
         gate.setPosition(CLOSED);
         ballMotor.setPower(0);
         ballMotorSupport.setPower(0);
         controller.reset();
-    }
-    public void toggle(){
-        if (isRunning){
-            stop();
-        }
-        else{
-            start(toggleTarget);
-        }
     }
 }
