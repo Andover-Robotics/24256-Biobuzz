@@ -60,9 +60,6 @@ public class Outtake {
     public Command start(double targetSpeed){
         return sequential(
                 instant(() -> startShooting(targetSpeed)),
-                infinite(() -> {
-                    startShooting(targetSpeed);
-                }),
                 waitMs(spinUpDelay),
                 instant(() -> gate.setPosition(OPEN))
         );
