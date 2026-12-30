@@ -12,7 +12,7 @@ public class MainTeleOp extends OpMode {
     private boolean prevSquare = false;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double shooterSpeed = 2800;
+    private final double shooterSpeed = 1633; // 3500 RPM. 2800 is the motor's max
     private int cellTarget = 4;
     private boolean isAiming = false;
 
@@ -30,9 +30,11 @@ public class MainTeleOp extends OpMode {
         if (gamepad1.b) robot.follower.setPose(PoseFactory.degrees().of(85, 133.2, 90));
         if (gamepad1.right_bumper) {
             robot.intake.intake(intakePowerIn);
-        } else if (gamepad1.left_bumper) {
+        }
+        else if (gamepad1.left_bumper) {
             robot.intake.intake(intakePowerReverse);
-        } else {
+        }
+        else {
             robot.intake.stop();
         }
 
@@ -42,14 +44,16 @@ public class MainTeleOp extends OpMode {
         }
         prevSquare = gamepad2.square;
 
-        if (gamepad2.b) {
-            robot.outtake.stop();
-        } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
+        if (gamepad2.right_bumper) {
             if (cellTarget == 4) {
                 robot.outtake.start(shooterSpeed);
-            } else {
+            }
+            else {
                 robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             }
+        }
+        else {
+            robot.outtake.stop();
         }
 
         isAiming = false;

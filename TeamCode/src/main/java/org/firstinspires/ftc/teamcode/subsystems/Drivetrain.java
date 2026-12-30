@@ -15,7 +15,9 @@ public class Drivetrain {
         fr = opMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
         br = opMode.hardwareMap.get(DcMotor.class, "backRightMotor");
 
-        fr.setDirection(DcMotor.Direction.REVERSE);
+        fl.setDirection(DcMotor.Direction.REVERSE);
+        bl.setDirection(DcMotor.Direction.REVERSE);
+        fr.setDirection(DcMotor.Direction.FORWARD);
         br.setDirection(DcMotor.Direction.REVERSE);
         fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
