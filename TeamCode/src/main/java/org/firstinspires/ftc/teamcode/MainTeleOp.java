@@ -42,20 +42,20 @@ public class MainTeleOp extends OpMode {
         }
 
 
-        if (gamepad2.square && !prevSquare) {
+        if (gamepad1.square && !prevSquare) {
             flowerIntake.toggle();
         }
         prevSquare = gamepad2.square;
 
-        if (gamepad2.b) {
-            robot.outtake.stop();
-        } else if (gamepad2.right_bumper || robot.outtake.isRunning) {
+        if (gamepad2.right_bumper || robot.outtake.isRunning) {
             if (!(cellTarget == 4)) {
                 shooterCommand = robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             }
             if (!Scheduler.isScheduled(shooterCommand)){
                 Scheduler.schedule(shooterCommand);
             }
+        } else {
+          robot.outtake.stop();
         }
 
         if (gamepad2.dpad_up) {
@@ -86,5 +86,7 @@ public class MainTeleOp extends OpMode {
             }
             robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
+
+        Scheduler.execute();
     }
 }
