@@ -11,7 +11,6 @@ import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
 public class MainTeleOp extends OpMode {
     private Robot robot;
     private FlowerIntake flowerIntake;
-    private boolean prevSquare = false;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
     private final double shooterSpeed = 1400;
@@ -42,10 +41,9 @@ public class MainTeleOp extends OpMode {
         }
 
 
-        if (gamepad1.square && !prevSquare) {
+        if (gamepad1.squareWasJustPressed()) {
             flowerIntake.toggle();
         }
-        prevSquare = gamepad2.square;
 
         if (gamepad2.right_bumper || robot.outtake.isRunning) {
             if (!(cellTarget == 4)) {
@@ -84,7 +82,7 @@ public class MainTeleOp extends OpMode {
             if (robot.follower.holding()) {
                 robot.follower.stop();
             }
-            robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+            robot.drivetrain.moveRobot(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         }
 
         Scheduler.execute();
