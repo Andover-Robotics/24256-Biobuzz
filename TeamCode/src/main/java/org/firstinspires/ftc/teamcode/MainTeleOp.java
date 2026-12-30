@@ -9,10 +9,8 @@ public class MainTeleOp extends OpMode {
 
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double turretSpeed = 2800;
-    private final double shooterSpeed = 2800;
+    private final double shooterSpeed = 3500;
     private final double turretStep = 1;
-
     @Override
     public void init() {
         robot = new Robot(this);
