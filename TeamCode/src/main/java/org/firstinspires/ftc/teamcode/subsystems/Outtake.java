@@ -67,4 +67,13 @@ public class Outtake {
                 instant(() -> gate.setPosition(OPEN))
         );
     }
+
+    public void stop(){
+        isRunning = false;
+        gate.setPosition(CLOSED);
+        gate.setPosition(CLOSED);
+        ballMotor.setPower(0);
+        ballMotorSupport.setPower(0);
+        controller.reset();
+    }
 }
