@@ -40,7 +40,7 @@ public class IntakeTest extends OpMode {
 
         for (int i = 0 ; i < 2; i++) {
             jammed = true;
-            if (expectedIntakeSpeed-actualIntakeSpeed > 500){
+            if (expectedIntakeSpeed[i] != actualIntakeSpeed[i]){
                 intakeJamTime += 0.0125;
             }
         }
