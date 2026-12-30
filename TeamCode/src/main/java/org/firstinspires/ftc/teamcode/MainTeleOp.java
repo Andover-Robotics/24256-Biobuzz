@@ -13,7 +13,7 @@ public class MainTeleOp extends OpMode {
     private FlowerIntake flowerIntake;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double shooterSpeed = 1400;
+    private final double shooterSpeed = 3000;
     private int cellTarget = 4;
     private boolean isAiming = false;
     private Command shooterCommand;
