@@ -18,10 +18,10 @@ public class Constants {
     public static MecanumConfig drivetrainConfig = new MecanumConfig(
             c -> {
                 // NAMES AND DIRECTIONS MUST MATCH Drivetrain.java
-                c.frontLeftName.set("frontLeftMotor");
-                c.backLeftName.set("backLeftMotor");
-                c.frontRightName.set("frontRightMotor");
-                c.backRightName.set("backRightMotor");
+                c.frontLeftName.set("fl");
+                c.backLeftName.set("bl");
+                c.frontRightName.set("fr");
+                c.backRightName.set("br");
 
                 c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);

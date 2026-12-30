@@ -41,7 +41,7 @@ public class MainTeleOp extends OpMode {
         }
 
 
-        if (gamepad1.squareWasJustPressed()) {
+        if (gamepad1.squareWasPressed()) {
             flowerIntake.toggle();
         }
 
