@@ -68,7 +68,7 @@ public class Outtake {
 
     public void toggleGate(){
         if (gate.getPosition() == OPEN){
-          gate.setPosition(CLOSE);
+          gate.setPosition(CLOSED);
         } else {
           gate.setPosition(OPEN);
         }
