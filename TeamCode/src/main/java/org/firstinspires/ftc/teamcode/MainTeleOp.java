@@ -83,7 +83,7 @@ public class MainTeleOp extends OpMode {
             if (robot.follower.holding()) {
                 robot.follower.stop();
             }
-            robot.drivetrain.moveRobot(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+            robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
     }
 }
