@@ -59,18 +59,22 @@ public class Outtake {
     }
 
     public Command start(double targetSpeed){
-        return sequential(
-                instant(() -> outtake(targetSpeed)),
-                waitMs(spinUpDelay),
-                instant(() -> gate.setPosition(OPEN))
-        );
+        return infinite(() -> {outtake(targetSpeed);});
+    }
+
+    public void open(){
+      gate.setPosition(OPEN);
+    }
+
+    public void close(){
+      gate.setPosition(CLOSED);
     }
 
     public void toggleGate(){
         if (gate.getPosition() == OPEN){
-          gate.setPosition(CLOSED);
+          close();
         } else {
-          gate.setPosition(OPEN);
+          open();
         }
     }
 
