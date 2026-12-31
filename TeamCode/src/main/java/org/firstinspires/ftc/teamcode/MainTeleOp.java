@@ -39,11 +39,11 @@ public class MainTeleOp extends OpMode {
         }
 
 
-        if (gamepad1.squareWasPressed()) {
+        if (gamepad2.squareWasPressed()) {
             flowerIntake.toggle();
         }
 
-        if (gamepad1.yWasPressed()){
+        if (gamepad2.yWasPressed()){
           robot.outtake.toggleGate();
         }
 
