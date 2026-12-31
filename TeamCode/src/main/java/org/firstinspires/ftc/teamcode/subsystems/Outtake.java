@@ -17,9 +17,9 @@ import com.seattlesolvers.solverslib.controller.PIDFController;
 
 @Config
 public class Outtake {
-    public static double kF = 1.0 / 2800.0;
+    public static double kF = 0.000483;
     public final OpMode opMode;
-    public static double kP = 0.0002; // placeholder for now
+    public static double kP = 0.01; // placeholder for now
     public static double spinUpDelay = 100;
 
     public final DcMotorEx ballMotor;
@@ -29,7 +29,7 @@ public class Outtake {
 
     public final PIDFController controller = new PIDFController(kP, 0, 0, kF);
     public boolean isRunning;
-    public double toggleTarget = 1400; // THIS IS ON PURPOSE THIS IS 3000RPM
+    public double toggleTarget = 1850; // THIS IS ON PURPOSE THIS IS 3000RPM
     public double targetSpeed;
     public static double CLOSED = .82;
     public static double OPEN = 1;
