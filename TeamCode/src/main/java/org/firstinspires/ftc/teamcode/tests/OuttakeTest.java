@@ -32,7 +32,7 @@ public class OuttakeTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.right_bumper) {
-            outtake.outtake(TARGET_RPM);
+            outtake.outtake(toTPS(TARGET_RPM));
             telemetry.addLine("OUTTAKE RUNNING");
         } else {
             outtake.stop();

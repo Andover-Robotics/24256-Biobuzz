@@ -44,12 +44,13 @@ public class IntakeShooterTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.right_trigger > 0.1) {
-            outtake.start(toTPS(TARGET_RPM));
+            outtake.outtake(toTPS(TARGET_RPM));
             telemetry.addLine("STARTED THE OUTTAKE");
         } else if (gamepad1.left_trigger > 0.1) {
             outtake.stop();
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
+        if (gamepad1.yWasPressed()) outtake.toggleGate();
         if (gamepad1.right_bumper){
           intake.intake();
           telemetry.addLine("STARTED THE INTAKE");

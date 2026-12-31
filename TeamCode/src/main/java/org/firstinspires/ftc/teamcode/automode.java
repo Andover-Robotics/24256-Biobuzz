@@ -76,12 +76,12 @@ public class automode extends OpMode {
     private Command shoot(int cell) {
         // ts needs reviewing
         // it might be straight bs idk
-        double targetSpeed = robot.findShooterVelocity(robot.cellCoordinates[cell]);
+        //i approve - sansar
         return sequential(
                 instant(() -> robot.aim(robot.cellCoordinates[cell])),
-                robot.outtake.start(targetSpeed).raceWith(
+                infinite(() -> robot.outtake.outtake(robot.findShooterVelocity(robot.cellCoordinates[cell]))).raceWith(
                   sequential(
-                    waitMs(spinUpDelay).
+                    waitMs(spinUpDelay),
                     instant(() -> robot.outtake.open()),
                     instant(() -> robot.intake.intake(intakePowerIn)),
                     waitMs(outtakeDelay),
@@ -91,7 +91,8 @@ public class automode extends OpMode {
                     })
                   )
                 ),
-                instant(() -> {robot.outtake.stop();})
+                instant(() -> {robot.outtake.stop();}),
+                instant(() -> {robot.intake.stop();})
         );
     }
 

@@ -13,7 +13,7 @@ public class MainTeleOp extends OpMode {
     private FlowerIntake flowerIntake;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double shooterSpeed = 3000;
+    private final double shooterSpeed = 1633;
     private int cellTarget = 4;
     private boolean isAiming = false;
 
@@ -47,9 +47,9 @@ public class MainTeleOp extends OpMode {
           robot.outtake.toggleGate();
         }
 
-        if (gamepad2.right_bumper || robot.outtake.isRunning) {
+        if (gamepad2.right_bumper) {
             if (!(cellTarget == 4)) {
-                robot.outtake.outtake(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]))
+                robot.outtake.outtake(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
             } else {
               robot.outtake.outtake(shooterSpeed);
             }

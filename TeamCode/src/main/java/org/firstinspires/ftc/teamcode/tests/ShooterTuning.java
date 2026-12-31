@@ -24,10 +24,11 @@ public class ShooterTuning extends OpMode {
         robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         Pose cell = robot.cellCoordinates[1];
         if (gamepad1.right_trigger > 0.1) {
-            robot.outtake.start(speed);
+            robot.outtake.outtake(speed);
         } else {
             robot.outtake.stop();
         }
+        if (gamepad1.yWasPressed()) robot.outtake.toggleGate();
         if (gamepad1.right_bumper) {
             robot.intake.intake();
         } else {

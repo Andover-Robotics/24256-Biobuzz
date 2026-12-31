@@ -141,12 +141,12 @@ public class ErrorDetection {
       bot.outtake.stop();
       try {
         Thread.sleep(500);
-        bot.outtake.start(-2800);
+        bot.outtake.outtake(-2800);
         Thread.sleep(2000);
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
       }
-      bot.outtake.start(speed);
+      bot.outtake.outtake(speed);
       OuttakeJamTime = 0;
       fault = Faults.NONE;
     }

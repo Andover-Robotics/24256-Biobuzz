@@ -19,7 +19,7 @@ import com.seattlesolvers.solverslib.controller.PIDFController;
 public class Outtake {
     public static double kF = 1.0 / 2800.0;
     public final OpMode opMode;
-    public static double kP = 0;
+    public static double kP = 0.0002; // placeholder for now
     public static double spinUpDelay = 100;
 
     public final DcMotorEx ballMotor;
@@ -43,7 +43,7 @@ public class Outtake {
         this.ballMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.ballMotorSupport.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.gate = opMode.hardwareMap.get(Servo.class, "gate");
-        gate.setPosition(CLOSE);
+        gate.setPosition(CLOSED);
         isRunning = false;
     }
     

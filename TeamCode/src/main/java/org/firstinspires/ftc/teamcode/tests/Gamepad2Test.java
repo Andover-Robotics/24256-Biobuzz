@@ -33,11 +33,12 @@ public class Gamepad2Test extends OpMode {
     @Override
     public void loop() {
         if (gamepad2.right_bumper) {
-            outtake.start(toTPS(TARGET_RPM));
+            outtake.outtake(toTPS(TARGET_RPM));
         } else {
             outtake.stop();
             telemetry.addLine("STOPPED THE OUTTAKE");
         }
+        if (gamepad2.yWasPressed()) outtake.toggleGate();
         if (gamepad2.square && !prevSq){
           flowerIntake.toggle();
           telemetry.addLine("FLOWER INTAKE TOGGLED");

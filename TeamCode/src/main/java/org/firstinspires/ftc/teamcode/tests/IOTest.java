@@ -32,11 +32,12 @@ public class IOTest extends OpMode {
     public void loop() {
         if (gamepad1.right_trigger > 0.1) {
           telemetry.addLine("OUTTAKE RUNNING");
-            outtake.start(toTPS(TARGET_RPM));
+            outtake.outtake(toTPS(TARGET_RPM));
         } else {
             outtake.stop();
             telemetry.addLine("OUTTAKE STOPPED");
         }
+        if (gamepad1.yWasPressed()) outtake.toggleGate();
         if (gamepad1.right_bumper) {
             telemetry.addLine("INTAKE RUNNING");
             intake.intake();
