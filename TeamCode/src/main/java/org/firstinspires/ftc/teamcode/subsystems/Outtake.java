@@ -43,10 +43,11 @@ public class Outtake {
         this.ballMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.ballMotorSupport.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         this.gate = opMode.hardwareMap.get(Servo.class, "gate");
+        gate.setPosition(CLOSE);
         isRunning = false;
     }
     
-    public void startShooting(double target){
+    public void outtake(double target){
         isRunning = true;
         targetSpeed = target;
         controller.setPIDF(kP, 0, 0, kF);
@@ -59,16 +60,18 @@ public class Outtake {
 
     public Command start(double targetSpeed){
         return sequential(
-                instant(() -> startShooting(targetSpeed)),
+                instant(() -> outtake(targetSpeed)),
                 waitMs(spinUpDelay),
                 instant(() -> gate.setPosition(OPEN))
         );
     }
 
-    public void outtake(double target){
-      startShooting(target);
-      while(ballMotor.getVelocity() < target){continue;}
-      gate.setPosition(OPEN);
+    public void toggleGate(){
+        if (gate.getPosition() == OPEN){
+          gate.setPosition(CLOSE);
+        } else {
+          gate.setPosition(OPEN);
+        }
     }
 
     public void stop(){
