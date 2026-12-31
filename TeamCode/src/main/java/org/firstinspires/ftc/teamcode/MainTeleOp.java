@@ -1,21 +1,31 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.api.PoseFactory;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
+import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 
+@Config
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends OpMode {
     private Robot robot;
     private FlowerIntake flowerIntake;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    private final double shooterSpeed = 1633;
+    public static double shooterSpeed = 1633;
     private int cellTarget = 4;
     private boolean isAiming = false;
+    public double toTPS(double RPM){
+        return (RPM * 28) / 60;
+    }
+    public double toRPM(double TPS){
+        return (TPS * 60) / 28;
+
+    }
 
     @Override
     public void init() {
@@ -85,5 +95,11 @@ public class MainTeleOp extends OpMode {
             }
             robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
+        telemetry.addData("motor powerr", robot.outtake.ballMotor.getPower());
+        telemetry.addData("Target RPM", shooterSpeed);
+        telemetry.addData("Current RPM", toRPM(robot.outtake.ballMotor.getVelocity()));
+        telemetry.addData("Current kP", Outtake.kP);
+        telemetry.addData("Current kF", Outtake.kF);
+        telemetry.update();
     }
 }
