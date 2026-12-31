@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 @TeleOp(name = "Outtake Test", group = "testing")
 public class OuttakeTest extends OpMode {
     private Outtake outtake;
-    private Command shootCommand;
     public static double TARGET_RPM = 3500; //3000 RPM = 1400TPS WE DID IN THE OUTTAKE.JAVA FOR TOGGLE
     public double currentTPS = 0;
     public double toTPS(double RPM){
@@ -27,22 +26,18 @@ public class OuttakeTest extends OpMode {
         Scheduler.reset();
         this.outtake = new Outtake(this);
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        shootCommand = outtake.start(toTPS(TARGET_RPM));
         outtake.stop();
     }
 
     @Override
     public void loop() {
         if (gamepad1.right_bumper) {
-            if (!Scheduler.isScheduled(shootCommand)){
-              Scheduler.schedule(shootCommand);
-            }
+            outtake.outtake(TARGET_RPM);
             telemetry.addLine("OUTTAKE RUNNING");
         } else {
-            Scheduler.cancel(shootCommand);
-            telemetry.addLine("STOPPED THE OUTTAKE");
+            outtake.stop();
         }
-        Scheduler.execute();
+
         currentTPS = outtake.ballMotor.getVelocity();
         telemetry.addData("motor powerr", outtake.ballMotor.getPower());
         telemetry.addData("Target RPM", TARGET_RPM);
