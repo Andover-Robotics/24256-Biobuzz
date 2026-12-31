@@ -37,6 +37,10 @@ public class OuttakeTest extends OpMode {
         } else {
             outtake.stop();
         }
+        
+        if (gamepad1.yWasPressed()){
+          outtake.toggleGate();
+        }
 
         currentTPS = outtake.ballMotor.getVelocity();
         telemetry.addData("motor powerr", outtake.ballMotor.getPower());
