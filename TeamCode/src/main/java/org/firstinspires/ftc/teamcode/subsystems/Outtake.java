@@ -65,6 +65,12 @@ public class Outtake {
         );
     }
 
+    public void outtake(double target){
+      startShooting(target);
+      while(ballMotor.getVelocity() < target){continue;}
+      gate.setPosition(OPEN);
+    }
+
     public void stop(){
         isRunning = false;
         gate.setPosition(CLOSED);
