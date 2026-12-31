@@ -43,6 +43,10 @@ public class MainTeleOp extends OpMode {
             flowerIntake.toggle();
         }
 
+        if (gamepad1.yWasPressed()){
+          robot.outtake.toggleGate();
+        }
+
         if (gamepad2.right_bumper || robot.outtake.isRunning) {
             if (!(cellTarget == 4)) {
                 robot.outtake.outtake(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]))
