@@ -16,14 +16,12 @@ public class MainTeleOp extends OpMode {
     private final double shooterSpeed = 3000;
     private int cellTarget = 4;
     private boolean isAiming = false;
-    private Command shooterCommand;
 
     @Override
     public void init() {
         robot = new Robot(this);
         robot.follower.setPose(Robot.lastPose);
         flowerIntake = new FlowerIntake(this);
-        shooterCommand = robot.outtake.start(shooterSpeed);
         isAiming = false;
     }
 
@@ -47,10 +45,9 @@ public class MainTeleOp extends OpMode {
 
         if (gamepad2.right_bumper || robot.outtake.isRunning) {
             if (!(cellTarget == 4)) {
-                shooterCommand = robot.outtake.start(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]));
-            }
-            if (!Scheduler.isScheduled(shooterCommand)){
-                Scheduler.schedule(shooterCommand);
+                robot.outtake.outtake(robot.findShooterVelocity(robot.cellCoordinates[cellTarget]))
+            } else {
+              robot.outtake.outtake(shooterSpeed);
             }
         } else {
           robot.outtake.stop();
@@ -84,7 +81,5 @@ public class MainTeleOp extends OpMode {
             }
             robot.drivetrain.moveRobot(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         }
-
-        Scheduler.execute();
     }
 }
