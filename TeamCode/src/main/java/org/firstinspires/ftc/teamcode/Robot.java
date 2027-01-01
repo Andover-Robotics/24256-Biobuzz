@@ -24,10 +24,10 @@ public class Robot {
             .createLUT();
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
-            p.of(85, 59, 0),
-            p.of(59, 59, 0),
-            p.of(85, 85, 0),
-            p.of(59, 85, 0)
+            p.of(50, 50, 0),
+            p.of(50, 75, 0),
+            p.of(75, 80, 0),
+            p.of(75, 50, 0)
     };
     //v(x) = x (distance from goal) --> rpm
     //command --> updates shooter speed and turret angle based on current position snd updates follower

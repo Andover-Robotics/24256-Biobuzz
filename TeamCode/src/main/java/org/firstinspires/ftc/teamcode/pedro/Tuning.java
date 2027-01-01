@@ -32,4 +32,5 @@ public class Tuning {
     public static Procedure tests() {
         return new Tests(h -> new Mecanum(h, Constants.drivetrainConfig), h -> new PinpointLocalizer(h, Constants.localizerConfig), () -> new Foresight(Constants.foresightConfig));
     }
+
 }

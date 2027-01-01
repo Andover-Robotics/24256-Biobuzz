@@ -15,14 +15,14 @@ public class ShooterTuning extends OpMode {
     @Override
     public void init() {
         robot = new Robot(this);
-        robot.follower.setPose(PoseFactory.degrees().of(59, 10.8, 270));
+        robot.follower.setPose(PoseFactory.degrees().of(50, 0 , 90));
     }
 
     @Override
     public void loop() {
         robot.follower.update();
         robot.drivetrain.moveRobot(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        Pose cell = robot.cellCoordinates[1];
+        Pose cell = robot.cellCoordinates[0];
         if (gamepad1.right_trigger > 0.1) {
             robot.outtake.outtake(speed);
         } else {
@@ -39,6 +39,8 @@ public class ShooterTuning extends OpMode {
         double distance = Math.sqrt(x * x + y * y);
         telemetry.addData("Distance", distance);
         telemetry.addData("Speed", speed);
+        telemetry.addData("Robot X", robot.follower.pose().x());
+        telemetry.addData("Robot Y", robot.follower.pose().y());
         telemetry.addData("Real speed", robot.outtake.ballMotor.getVelocity());
         telemetry.update();
     }
