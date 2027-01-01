@@ -19,14 +19,13 @@ public class Robot {
     // {distance in inches, shooter speed that scores from there}
     // PLACEHOLDERS: add the lines from Shooter Tuning here, smallest distance first
     private final InterpLUT shooterTable = new InterpLUT()
-            .add(50, 1450)
-            .add(36.4334, 1400)
+            .add(33.27, 1400)
+            .add(36.4334, 1425)
+            .add(43.9308, 1455)
+            .add(47.9211, 1456)
+            .add(49.2407, 1465)
             .add(56.397, 1560)
             .add(65.9683, 1610)
-            .add(33.27, 1425)
-            .add(49.2407, 1465)
-            .add(47.9211, 1455)
-            .add(43.9308, 1455)
 
             .createLUT();
     private final PoseFactory p = PoseFactory.degrees();

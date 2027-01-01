@@ -16,7 +16,7 @@ public class MainTeleOp extends OpMode {
     private FlowerIntake flowerIntake;
     private final double intakePowerIn = 1.0;
     private final double intakePowerReverse = -1.0;
-    public static double shooterSpeed = 1633;
+    public static double shooterSpeed = 1400;
     private int cellTarget = 4;
     private boolean isAiming = false;
     public double toTPS(double RPM){
@@ -49,7 +49,7 @@ public class MainTeleOp extends OpMode {
         }
 
 
-        if (gamepad2.squareWasPressed()) {
+        if (gamepad1.squareWasPressed()) {
             flowerIntake.toggle();
         }
 
