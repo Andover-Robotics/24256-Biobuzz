@@ -36,4 +36,5 @@ public class AutoB extends automode {
     protected Command autoRoutine() {
         return sequential(waitMs(partnerWait), super.autoRoutine());
     }
+
 }
