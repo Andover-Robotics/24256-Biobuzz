@@ -15,7 +15,7 @@ public class ShooterTuning extends OpMode {
     @Override
     public void init() {
         robot = new Robot(this);
-        robot.follower.setPose(PoseFactory.degrees().of(50, 0 , 90));
+        robot.follower.setPose(PoseFactory.degrees().of(57.8, 7.5, 90));
     }
 
     @Override

@@ -16,8 +16,9 @@ public class parkauto extends OpMode {
     private Follower follower;
     private Robot robot;
     protected PoseFactory makeFactory() { return PoseFactory.degrees(); }
+    protected double startX() { return 59; }
     private final PoseFactory poseFactory = makeFactory();
-    private final Pose start = poseFactory.of(59, 10.8, 270);
+    private final Pose start = poseFactory.of(startX(), 10.8, 270);
     private final Pose path1Control1 = poseFactory.of(36, 20, 0);
     private final Pose path1 = poseFactory.of(12, 95, 180);
 

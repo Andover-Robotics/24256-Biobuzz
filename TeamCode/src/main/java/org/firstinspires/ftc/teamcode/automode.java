@@ -22,22 +22,24 @@ public class automode extends OpMode {
     private Follower follower;
     protected PoseFactory makeFactory() { return PoseFactory.degrees(); }
     protected int cell(int redCell) { return redCell; }
-    private final PoseFactory poseFactory = makeFactory();
+    protected double startX() { return 59; }
+    protected double shotHeading() { return 270; }
+    protected final PoseFactory poseFactory = makeFactory();
     private float spinUpDelay = 1000;
     private ErrorDetection detector;
-    private Robot robot;
+    protected Robot robot;
     private float outtakeDelay = 2000;
     private float intakeDelay = 500;
     private float flowerDelay = 1500;
     private float driveLimit = 5000;
     private final double intakePowerIn = 1.0;
-    private final int shot1Cell = 1;
-    private final int shot2Cell = 3;
+    private final int shot1Cell = 0; // red near
+    private final int shot2Cell = 1; // red far
 
-    private final Pose start = poseFactory.of(59, 10.8, 270);
-    private final Pose path1 = poseFactory.of(59, 25, 270);
-    private final Pose path2Start = poseFactory.of(59, 25, 270);
-    private final Pose path2 = poseFactory.of(11, 12, 270);
+    protected final Pose start = poseFactory.of(startX(), 10.8, 270);
+    protected final Pose path1 = poseFactory.of(startX(), 25, shotHeading());
+    protected final Pose path2Start = poseFactory.of(startX(), 25, shotHeading());
+    protected final Pose path2 = poseFactory.of(11, 12, 270);
     private final Pose path2Control1 = poseFactory.of(38.0127, 37.6866, 0);
     private final Pose path3Start = poseFactory.of(11, 12, 270);
     private final Pose path3 = poseFactory.of(59, 119, 90);
@@ -46,7 +48,7 @@ public class automode extends OpMode {
     private final Pose path4 = poseFactory.of(48, 130, 90);
     private final Pose path5 = poseFactory.of(59, 119, 90);
     private final Pose path6Start = poseFactory.of(59, 119, 90);
-    private final Pose path6 = poseFactory.of(12, 107.4177, 180);
+    protected final Pose path6 = poseFactory.of(12, 107.4177, 180);
     private final Pose path6Control1 = poseFactory.of(31.0358, 99.9829, 0);
 
     public Path path1() {
@@ -73,7 +75,7 @@ public class automode extends OpMode {
         return Paths.curve(path6Start, path6Control1, path6).linear(path6Start, path6);
     }
 
-    private Command shoot(int cell) {
+    protected Command shoot(int cell) {
         // ts needs reviewing
         // it might be straight bs idk
         //i approve - sansar
@@ -96,7 +98,7 @@ public class automode extends OpMode {
         );
     }
 
-    private Command go(Path path) {
+    protected Command go(Path path) {
         return follow(follower, path).raceWith(waitMs(driveLimit));
     }
 
@@ -104,7 +106,7 @@ public class automode extends OpMode {
         return Paths.curve(path1, poseFactory.of(36, 20, 0), path6).linear(path1, path6);
     }
 
-    private Command oneTipRoutine() {
+    protected Command oneTipRoutine() {
         return sequential(
                 go(path1()),
                 shoot(cell(shot1Cell)),
@@ -112,7 +114,7 @@ public class automode extends OpMode {
         );
     }
 
-    private Command autoRoutine() {
+    protected Command autoRoutine() {
         return sequential(
                 go(path1()),
                 shoot(cell(shot1Cell)),
@@ -123,8 +125,10 @@ public class automode extends OpMode {
                 go(path3()),
                 shoot(cell(shot2Cell)),
                 instant(() -> robot.intake.intake(intakePowerIn)),
+                instant(() -> robot.flowerIntake.open()),
                 go(path4()),
                 waitMs(flowerDelay),
+                instant(() -> robot.flowerIntake.close()),
                 instant(() -> robot.intake.stop()),
                 go(path5()),
                 shoot(cell(shot2Cell)),

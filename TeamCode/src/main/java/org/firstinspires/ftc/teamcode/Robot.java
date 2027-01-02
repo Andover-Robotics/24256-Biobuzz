@@ -4,6 +4,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.api.PoseFactory;
 import com.seattlesolvers.solverslib.util.InterpLUT;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerIntake;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
@@ -16,24 +17,24 @@ public class Robot {
     public final Drivetrain drivetrain;
     public final Intake intake;
     public final Outtake outtake;
-    // {distance in inches, shooter speed that scores from there}
-    // PLACEHOLDERS: add the lines from Shooter Tuning here, smallest distance first
+    public final FlowerIntake flowerIntake;
+    // TENTATIVE WE NEED MORE
     private final InterpLUT shooterTable = new InterpLUT()
-            .add(33.27, 1400)
-            .add(36.4334, 1425)
-            .add(43.9308, 1455)
-            .add(47.9211, 1456)
-            .add(49.2407, 1465)
-            .add(56.397, 1560)
-            .add(65.9683, 1610)
+            .add(32.04, 1400)
+            .add(35.2, 1425)
+            .add(42.7, 1455)
+            .add(46.69, 1456)
+            .add(48.01, 1465)
+            .add(55.17, 1560)
+            .add(64.74, 1610)
 
             .createLUT();
     private final PoseFactory p = PoseFactory.degrees();
     public Pose[] cellCoordinates = new Pose[]{
-            p.of(50, 50, 0),
-            p.of(50, 75, 0),
-            p.of(75, 80, 0),
-            p.of(75, 50, 0)
+            p.of(59.25, 56.25, 0), // red near
+            p.of(59.25, 87.75, 0), // red far
+            p.of(84.75, 87.75, 0), // blue far
+            p.of(84.75, 56.25, 0)  // blue near
     };
     //v(x) = x (distance from goal) --> rpm
     //command --> updates shooter speed and turret angle based on current position snd updates follower
@@ -46,12 +47,21 @@ public class Robot {
         drivetrain = new Drivetrain(opMode);
         intake = new Intake(opMode);
         outtake = new Outtake(opMode);
+        flowerIntake = new FlowerIntake(opMode);
     }
 
     public double findShooterVelocity(Pose target){
         Pose current = follower.pose();
         double distance = Math.sqrt(Math.pow(target.x() - current.x(), 2) + Math.pow(target.y() - current.y(), 2));
-        return shooterTable.get(distance); // fills in the speeds between the distances in the table
+        return shooterTable.get(distance);
+    }
+    public int cellForArea(){
+        Pose current = follower.pose();
+        boolean near = current.y() < 72;
+        if (current.x() < 72) {
+            return near ? 0 : 1;
+        }
+        return near ? 3 : 2;
     }
 
     public void aim(Pose target){
